@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gameday Program — Minnesota Men's Basketball vs Illinois Fighting Illini</title>
+  <title>Gameday Program — Minnesota Men's Basketball vs SMU Mustangs</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,7 +48,7 @@
             GOPHERS HOOPS
           </h1>
           <p class="text-[10px] md:text-xs text-amber-200/90 font-medium tracking-wide mt-0.5">
-            <i class="fa-solid fa-location-dot"></i> Williams Arena • The Barn • Home Game • Raised Floor
+            <i class="fa-solid fa-location-dot"></i> Fifth Third Arena (TX) • Frisco, TX • Neutral Site Matchup
           </p>
         </div>
       </div>
@@ -56,13 +56,13 @@
       <!-- Quick Game Status Badge -->
       <div class="flex items-center gap-2.5 bg-black/40 border border-[#FFCC33]/30 px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-right">
         <div>
-          <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Tuesday, Dec 8</div>
-          <div class="text-xs md:text-sm font-neutra text-white">6:00 PM CT</div>
+          <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Saturday, Dec 12</div>
+          <div class="text-xs md:text-sm font-neutra text-white">12:30 PM CT</div>
         </div>
         <div class="h-6 w-px bg-white/20"></div>
         <div>
           <div class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">TV</div>
-          <div class="text-xs md:text-sm font-bold text-[#FFCC33]">Peacock</div>
+          <div class="text-xs md:text-sm font-bold text-[#FFCC33]">CW</div>
         </div>
       </div>
 
@@ -83,7 +83,7 @@
             </svg>
           </div>
           <div>
-            <div class="text-[9px] text-amber-400 font-bold uppercase">Home • 1-0</div>
+            <div class="text-[9px] text-amber-400 font-bold uppercase">Away • 1-0</div>
             <div class="text-sm md:text-xl font-neutra text-white leading-tight">MINNESOTA</div>
           </div>
         </div>
@@ -91,18 +91,18 @@
         <!-- Center Line -->
         <div class="text-center px-2 py-1 bg-slate-900/80 rounded-lg border border-white/5">
           <div class="text-[9px] text-slate-400 font-bold uppercase">Consensus Line</div>
-          <div class="text-xs md:text-sm font-neutra text-[#FFCC33]">ILL -11.5</div>
-          <div class="text-[9px] text-slate-400">O/U 161.5</div>
+          <div class="text-xs md:text-sm font-neutra text-[#FFCC33]">MINN -14.5</div>
+          <div class="text-[9px] text-slate-400">O/U 149.5</div>
         </div>
 
         <!-- Opponent Side -->
         <div class="flex items-center gap-2 text-right">
           <div>
-            <div class="text-[9px] text-sky-400 font-bold uppercase">Away • 0-0</div>
-            <div class="text-sm md:text-xl font-neutra text-white leading-tight uppercase">Illinois</div>
+            <div class="text-[9px] text-sky-400 font-bold uppercase">Home • 0-0</div>
+            <div class="text-sm md:text-xl font-neutra text-white leading-tight uppercase">SMU</div>
           </div>
           <div class="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center p-1 shadow flex-shrink-0">
-            <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/default.png" alt="Illinois Fighting Illini" class="w-7 h-7 object-contain" onerror="this.src='https://a.espncdn.com/combiner/i?img=/i/teamlogos/default.png'">
+            <img src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/default.png" alt="SMU Mustangs" class="w-7 h-7 object-contain" onerror="this.src='https://a.espncdn.com/combiner/i?img=/i/teamlogos/default.png'">
           </div>
         </div>
 
@@ -115,7 +115,7 @@
         <i class="fa-solid fa-m mr-1"></i> Gophers (16)
       </button>
       <button id="tab-opp" onclick="switchTeam('opp')" class="py-2 rounded-xl font-neutra text-xs uppercase tracking-wider transition-all duration-200 bg-slate-800 text-slate-300 border border-slate-700 text-center">
-        <i class="fa-solid fa-shield mr-1"></i> Illinois (14)
+        <i class="fa-solid fa-shield mr-1"></i> SMU (14)
       </button>
     </div>
 
@@ -135,7 +135,7 @@
   <!-- Data Script -->
   <script>
     const gophersData = [{"name": "Kyan Evans", "jersey": "0", "pos": "G", "ht": "6' 2\"", "wt": "175 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5093253.png", "is_mn": false, "hs": "Staley High School (MO)", "transfer_from": "North Carolina"}, {"name": "Isaac Asuma", "jersey": "1", "pos": "G", "ht": "6' 3\"", "wt": "205 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5144165.png", "is_mn": true, "hs": "Cherry High School", "transfer_from": null}, {"name": "Grayson Grove", "jersey": "2", "pos": "F", "ht": "6' 9\"", "wt": "220 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239570.png", "is_mn": true, "hs": "Alexandria High School", "transfer_from": null}, {"name": "Bobby Durkin", "jersey": "3", "pos": "F", "ht": "6' 7\"", "wt": "220 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174568.png", "is_mn": false, "hs": "Glenbard West High School (IL)", "transfer_from": "Davidson"}, {"name": "Malick Kordel", "jersey": "4", "pos": "C", "ht": "7' 2\"", "wt": "275 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311988.png", "is_mn": false, "hs": "Germany", "transfer_from": "Michigan"}, {"name": "Jaylen Crocker-Johnson", "jersey": "5", "pos": "F", "ht": "6' 8\"", "wt": "240 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4894462.png", "is_mn": false, "hs": "Warren High School (TX)", "transfer_from": "Little Rock"}, {"name": "Cedric Tomes", "jersey": "6", "pos": "G", "ht": "6' 1\"", "wt": "170 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5310821.png", "is_mn": true, "hs": "East Ridge High School", "transfer_from": null}, {"name": "Malachi Palmer", "jersey": "7", "pos": "G", "ht": "6' 6\"", "wt": "220 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239554.png", "is_mn": false, "hs": "Mt. Zion Prep (MD)", "transfer_from": "Villanova"}, {"name": "Max Lorenson", "jersey": "8", "pos": "G", "ht": "6' 2\"", "wt": "175 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311996.png", "is_mn": true, "hs": "Eden Prairie High School", "transfer_from": null}, {"name": "Kai Shinholster", "jersey": "9", "pos": "G", "ht": "6' 5\"", "wt": "175 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5254164.png", "is_mn": false, "hs": "William Penn Charter (PA)", "transfer_from": null}, {"name": "Cade Tyson", "jersey": "10", "pos": "G", "ht": "6' 7\"", "wt": "195 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5107970.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Winters Grady", "jersey": "15", "pos": "G", "ht": "6' 6\"", "wt": "210 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174808.png", "is_mn": false, "hs": "Prolific Prep (CA) / Lake Oswego (OR)", "transfer_from": "Michigan"}, {"name": "Blake Nixon Jr.", "jersey": "21", "pos": "G", "ht": "6' 3\"", "wt": "170 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5456490.png", "is_mn": true, "hs": "Academy of Holy Angels", "transfer_from": null}, {"name": "Nolan Groves", "jersey": "22", "pos": "G", "ht": "6' 5\"", "wt": "205 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311929.png", "is_mn": true, "hs": "Orono High School", "transfer_from": "Texas Tech"}, {"name": "Nolen Anderson", "jersey": "31", "pos": "F", "ht": "6' 8\"", "wt": "205 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5310820.png", "is_mn": true, "hs": "Wayzata High School", "transfer_from": null}, {"name": "Chadrack Mpoyi", "jersey": "55", "pos": "C", "ht": "6' 11\"", "wt": "245 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5456491.png", "is_mn": false, "hs": "Crean Lutheran (CA)", "transfer_from": null}];
-    const oppData = [{"name": "David Mirkovic", "jersey": "0", "pos": "F", "ht": "6' 9\"", "wt": "250 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311832.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Lincoln Williams", "jersey": "1", "pos": "G", "ht": "6' 5\"", "wt": "180 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5308441.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Andrej Stojakovic", "jersey": "2", "pos": "G", "ht": "6' 7\"", "wt": "205 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5175007.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Quentin McCoy", "jersey": "5", "pos": "G", "ht": "6' 1\"", "wt": "170 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5239488.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Stefan Vaaks", "jersey": "7", "pos": "G", "ht": "6' 7\"", "wt": "215 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311991.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Blake Fagbemi", "jersey": "8", "pos": "G", "ht": "6' 0\"", "wt": "180 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311834.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Quentin Coleman", "jersey": "11", "pos": "G", "ht": "6' 4\"", "wt": "180 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5307569.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Tomislav Ivisic", "jersey": "13", "pos": "C", "ht": "7' 1\"", "wt": "270 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5214642.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jake Davis", "jersey": "15", "pos": "F", "ht": "6' 6\"", "wt": "210 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5176150.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Zavier Zens", "jersey": "22", "pos": "F", "ht": "6' 7\"", "wt": "215 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5346752.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Landon Davis", "jersey": "27", "pos": "F", "ht": "6' 9\"", "wt": "220 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5310771.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jason Jakstys", "jersey": "31", "pos": "C", "ht": "6' 10\"", "wt": "220 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5173645.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Ethan Brown", "jersey": "34", "pos": "G", "ht": "6' 4\"", "wt": "185 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5325990.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Zvonimir Ivisic", "jersey": "44", "pos": "F", "ht": "7' 2\"", "wt": "250 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5174665.png", "is_mn": false, "hs": null, "transfer_from": null}];
+    const oppData = [{"name": "Rowan Brumbaugh", "jersey": "0", "pos": "G", "ht": "6' 4\"", "wt": "185 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5106280.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jaden Toombs", "jersey": "1", "pos": "F", "ht": "6' 10\"", "wt": "230 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101840.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jacob Patrick", "jersey": "2", "pos": "G", "ht": "6' 6\"", "wt": "195 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5311934.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jaylin Stewart", "jersey": "3", "pos": "F", "ht": "6' 7\"", "wt": "225 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/4685647.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Billy White III", "jersey": "4", "pos": "F", "ht": "6' 8\"", "wt": "195 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5280896.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "David Terrell Jr.", "jersey": "5", "pos": "G", "ht": "6' 4\"", "wt": "195 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5177691.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Oziyah Sellers", "jersey": "6", "pos": "G", "ht": "6' 5\"", "wt": "190 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5105642.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Jermaine O'Neal Jr.", "jersey": "7", "pos": "F", "ht": "6' 5\"", "wt": "185 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5312289.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Cameron Lomax", "jersey": "8", "pos": "G", "ht": "6' 1\"", "wt": "170 lbs", "yr": "Freshman", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5210787.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Gehrig Normand", "jersey": "9", "pos": "G", "ht": "6' 6\"", "wt": "190 lbs", "yr": "Senior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5086370.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Nic Codie", "jersey": "10", "pos": "F", "ht": "6' 8\"", "wt": "220 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5149083.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Nigel Walls", "jersey": "22", "pos": "F", "ht": "6' 10\"", "wt": "200 lbs", "yr": "Sophomore", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5101828.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Johan Munch", "jersey": "24", "pos": "F", "ht": "6' 11\"", "wt": "225 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5240884.png", "is_mn": false, "hs": null, "transfer_from": null}, {"name": "Niccolo Kalischer-Stork", "jersey": "33", "pos": "G", "ht": "6' 2\"", "wt": "205 lbs", "yr": "Junior", "hometown": "-", "headshot": "https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/5238183.png", "is_mn": false, "hs": null, "transfer_from": null}];
     let activeTeam = 'gophers';
 
     function switchTeam(team) {
