@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Field Advantage — Gopher Fan Homeownership Perk</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; -webkit-font-smoothing:antialiased; }
+  .font-heading { font-family:'Plus Jakarta Sans',sans-serif; }
+  .maroon { color:#7A0019; } .bg-maroon { background-color:#7A0019; } .border-maroon { border-color:#7A0019; }
+  .card-shadow { box-shadow:0 4px 6px -1px rgba(0,0,0,.05),0 2px 4px -2px rgba(0,0,0,.05); }
+  .step { display:none; } .step.active { display:block; animation:fadein .25s ease; }
+  @keyframes fadein { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+  .opt { transition:all .15s; }
+  .opt.selected { border-color:#7A0019 !important; background:#7A001910; }
+  .progress-bar { transition: width .3s ease; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+  <div class="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-maroon text-white font-heading font-black text-xs flex items-center justify-center">HFA</div>
+      <span class="font-heading font-bold text-sm">Home Field Advantage</span>
+    </div>
+    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Demo Preview</span>
+  </div>
+</nav>
+
+<div class="max-w-xl mx-auto px-4 py-8 sm:py-12">
+
+  <!-- Hero -->
+  <div id="hero" class="text-center mb-8">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-maroon/10 text-maroon border border-maroon/20 mb-4" style="color:#7A0019;border-color:#7A001930;background:#7A001912;">
+      🏠 Exclusive Gopher Fan Benefit
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-heading font-black tracking-tight leading-tight">
+      They get the edge on game day.<br>You get the edge on closing day.
+    </h1>
+    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+      $1,000 lender credit toward closing costs — and a $1,000 donation to Dinkytown Athletes in your name. At zero extra cost to you.
+    </p>
+    <button onclick="startFlow()" class="mt-6 w-full sm:w-auto px-8 py-3.5 rounded-lg font-heading font-bold text-sm text-white shadow-md" style="background:#7A0019;">
+      Check My Home Field Advantage <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+    </button>
+    <p class="text-[11px] text-slate-400 mt-3">Takes under 60 seconds &middot; No credit check required to start</p>
+  </div>
+
+  <!-- Form Flow -->
+  <div id="flow" class="hidden bg-white rounded-2xl border border-slate-200 card-shadow p-6 sm:p-8">
+
+    <div class="w-full h-1.5 bg-slate-100 rounded-full mb-6 overflow-hidden">
+      <div id="progress" class="h-full progress-bar" style="width:20%;background:#7A0019;"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step active" data-step="1">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Step 1 of 5</div>
+      <h2 class="text-lg font-heading font-bold mb-4">Are you buying or refinancing?</h2>
+      <div class="space-y-2">
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'intent','Buying a home')">🏡 Buying a home</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'intent','Refinancing my current home')">🔄 Refinancing my current home</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'intent','Just exploring / not sure yet')">🤔 Just exploring / not sure yet</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" data-step="2">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Step 2 of 5</div>
+      <h2 class="text-lg font-heading font-bold mb-4">What's your timeline?</h2>
+      <div class="space-y-2">
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'timeline','0–3 months')">⚡ 0–3 months</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'timeline','3–6 months')">📅 3–6 months</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'timeline','6–12 months')">🗓️ 6–12 months</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'timeline','Just researching')">🔍 Just researching</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step" data-step="3">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Step 3 of 5</div>
+      <h2 class="text-lg font-heading font-bold mb-4">Estimated loan amount?</h2>
+      <div class="space-y-2">
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'loan','Under $300K')">Under $300K</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'loan','$300K – $500K')">$300K – $500K</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'loan','$500K – $800K')">$500K – $800K</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'loan','$800K+')">$800K+</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step" data-step="4">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Step 4 of 5</div>
+      <h2 class="text-lg font-heading font-bold mb-4">If you close, which signed piece would you want?</h2>
+      <div class="space-y-2">
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'memorabilia','Signed football helmet')">🏈 Signed football helmet</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'memorabilia','Signed basketball jersey')">🏀 Signed basketball jersey</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'memorabilia','Signed hockey stick')">🏒 Signed hockey stick</button>
+        <button class="opt w-full text-left px-4 py-3.5 rounded-lg border border-slate-200 text-sm font-medium" onclick="choose(this,'memorabilia','Skip — just the donation')">⏭️ Skip — just the donation</button>
+      </div>
+    </div>
+
+    <!-- Step 5: contact -->
+    <div class="step" data-step="5">
+      <div class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Step 5 of 5</div>
+      <h2 class="text-lg font-heading font-bold mb-4">Where should we send your Home Field Advantage?</h2>
+      <div class="space-y-3">
+        <input id="fname" type="text" placeholder="Full Name" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2" style="--tw-ring-color:#7A0019;">
+        <input id="femail" type="email" placeholder="Email" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2" style="--tw-ring-color:#7A0019;">
+        <input id="fphone" type="tel" placeholder="Phone" class="w-full border border-slate-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2" style="--tw-ring-color:#7A0019;">
+        <button onclick="submitLead()" class="w-full py-3.5 rounded-lg font-heading font-bold text-sm text-white shadow-md" style="background:#7A0019;">
+          Get My Home Field Advantage
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Success / lead routed -->
+  <div id="success" class="hidden bg-white rounded-2xl border border-slate-200 card-shadow p-8 text-center">
+    <div class="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-4">
+      <i class="fa-solid fa-check"></i>
+    </div>
+    <h2 class="text-xl font-heading font-bold mb-2">You're on the board! 🎉</h2>
+    <p class="text-sm text-slate-600 mb-6">A licensed Home Field Advantage mortgage advisor will reach out within one business day. Here's what happens behind the scenes:</p>
+    <div class="text-left bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2 text-xs text-slate-600">
+      <div class="flex justify-between"><span>Lead routed to:</span><span class="font-semibold text-slate-900">Brett — instantly</span></div>
+      <div class="flex justify-between"><span>Est. lender credit:</span><span class="font-semibold text-slate-900">$1,000</span></div>
+      <div class="flex justify-between"><span>Est. DTA donation:</span><span class="font-semibold text-slate-900">$1,000</span></div>
+      <div class="flex justify-between"><span>Status:</span><span class="font-semibold text-emerald-600">Delivered via SMS/Telegram</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let data = {};
+function startFlow(){
+  document.getElementById('hero').classList.add('hidden');
+  document.getElementById('flow').classList.remove('hidden');
+}
+function choose(el, key, val){
+  data[key] = val;
+  // visually mark selected within this step
+  el.parentElement.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  setTimeout(()=>nextStep(), 220);
+}
+function nextStep(){
+  const current = document.querySelector('.step.active');
+  const n = parseInt(current.dataset.step);
+  current.classList.remove('active');
+  const next = document.querySelector(`.step[data-step="${n+1}"]`);
+  if(next){
+    next.classList.add('active');
+    document.getElementById('progress').style.width = ((n+1)/5*100)+'%';
+  }
+}
+function submitLead(){
+  data.name = document.getElementById('fname').value;
+  data.email = document.getElementById('femail').value;
+  data.phone = document.getElementById('fphone').value;
+  // DEMO ONLY: in production this posts to a webhook (Zapier/Formspree) that
+  // instantly SMS/Telegram-notifies Brett with the full lead payload.
+  console.log('Lead captured (demo):', data);
+  document.getElementById('flow').classList.add('hidden');
+  document.getElementById('success').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
