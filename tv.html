@@ -439,8 +439,12 @@
         document.getElementById("audio-text").textContent = `Sonos Beam Gen 2 ($499) — Dolby Atmos compact soundbar that plugs directly into your TV's HDMI eARC port.`;
       }
 
+      // Dynamic Affiliate Tag Configuration
+      // Replace with your exact Amazon Associates tracking ID (default: whattvshouldwe-20)
+      const AMAZON_AFFILIATE_TAG = "whattvshouldwe-20";
+
       const cleanQuery = encodeURIComponent(winner.title);
-      document.getElementById("btn-amazon").href = `https://www.amazon.com/s?k=${cleanQuery}&tag=justtellmewha-20`;
+      document.getElementById("btn-amazon").href = `https://www.amazon.com/s?k=${cleanQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
       document.getElementById("btn-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=${cleanQuery}`;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
