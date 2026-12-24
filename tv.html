@@ -103,10 +103,14 @@
         Answer 8 quick questions about your room lighting, seating, and budget. We translate hundreds of lab tests from Rtings & Wirecutter into one definitive recommendation.
       </p>
 
-      <div class="pt-2">
+      <div class="pt-2 flex items-center justify-center gap-3">
         <button onclick="startWizard()" class="px-6 py-3 rounded-md bg-[#5e6ad2] hover:bg-[#7170ff] text-white font-medium text-sm transition inline-flex items-center gap-2.5 shadow-lg shadow-[#5e6ad2]/20">
           <span>Start 60-Second Quiz</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+        <button onclick="showSpecsOnly()" class="px-4 py-3 rounded-md linear-pill text-[#d0d6e0] hover:text-white font-medium text-sm transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-[#7170ff] text-xs"></i>
+          <span>Teach Me The Specs</span>
         </button>
       </div>
 
@@ -264,11 +268,11 @@
         </a>
       </div>
 
-      <!-- Bullsh*t Translator / Sarcastic Specs Section -->
-      <div class="linear-card-elevated p-6 text-left space-y-4">
+      <!-- Teach Me About The Specs / Sarcastic Bullsh*t Translator Section -->
+      <div id="specs-guide" class="linear-card-elevated p-6 text-left space-y-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
-            <i class="fa-solid fa-bullhorn"></i> The TV Jargon Bullsh*t Translator
+            <i class="fa-solid fa-graduation-cap"></i> Teach Me About The Specs (Zero Bullsh*t)
           </div>
           <span class="mono text-[10px] text-[#8a8f98]">Plain English</span>
         </div>
@@ -451,6 +455,15 @@
       document.getElementById("wizard-view").classList.add("hidden");
       document.getElementById("intro-view").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSpecsOnly() {
+      startWizard();
+      // Fast forward to show results and scroll directly to specs
+      calculateAndShowResult();
+      setTimeout(() => {
+        document.getElementById("specs-guide")?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
     }
 
     function startWizard() {
