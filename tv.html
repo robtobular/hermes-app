@@ -164,6 +164,11 @@
         </div>
         <h4 id="alt-title" class="text-xl font-bold text-white"></h4>
         <p id="alt-reason" class="text-slate-300 text-xs leading-relaxed"></p>
+        <div class="pt-1">
+          <a id="btn-alt-amazon" href="#" target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold text-xs border border-slate-700 transition">
+            <i class="fa-brands fa-amazon"></i> View Runner-Up on Amazon
+          </a>
+        </div>
       </div>
 
       <!-- Accessory Add-ons Card (Mount / Soundbar) -->
@@ -370,13 +375,15 @@
         if (lighting === "bright") {
           winner = {
             badge: "Best Bright-Room Flagship",
-            title: `Samsung S90D / Sony Bravia 7 (${size}")`,
+            title: `Sony BRAVIA 7 Mini-LED (${size}")`,
+            searchTerm: `Sony BRAVIA 7 ${size} inch TV`,
             price: `$1,498 – $1,898`,
-            reason: `In a bright room, you need high peak brightness to crush glare. This QD-OLED / Mini-LED panel combines 2,000+ nits brightness with anti-reflective coating, so you never get washed-out colors during daytime viewing.`,
+            reason: `In a bright room, you need high peak brightness to crush glare. This Mini-LED panel combines 2,000+ nits brightness with an anti-reflective coating, so you never get washed-out colors during daytime viewing.`,
             bullets: ["2,000+ Nits Peak Brightness", "Anti-Reflective Glare Filter", "144Hz VRR Gaming Ready", "Dolby Vision & Atmos"]
           };
           runnerUp = {
             title: `Hisense U8N Mini-LED (${size}")`,
+            searchTerm: `Hisense U8N ${size} inch TV`,
             price: `$998 – $1,298`,
             reason: `Blinding 3,000-nit Mini-LED peak brightness at a lower price tag, making it practically immune to direct sunlight.`
           };
@@ -384,12 +391,14 @@
           winner = {
             badge: "The Gold Standard OLED (Rtings #1 Rated)",
             title: `LG C4 OLED (${size}")`,
+            searchTerm: `LG C4 ${size} inch OLED TV`,
             price: `$1,396 – $1,796`,
             reason: `For movies and dark/average rooms, nothing touches LG's self-lit OLED pixels. You get infinite contrast, perfect true blacks, 144Hz gaming with 0.1ms response time, and 4x HDMI 2.1 ports.`,
             bullets: ["Self-Lit OLED Infinite Contrast", "4x Full Bandwidth HDMI 2.1 Ports", "0.1ms Instant Response Time", "Dolby Vision & Atmos Support"]
           };
           runnerUp = {
             title: `Sony Bravia 8 OLED (${size}")`,
+            searchTerm: `Sony Bravia 8 ${size} inch OLED TV`,
             price: `$1,698 – $2,198`,
             reason: `Sony's elite XR processor provides the best cinematic color accuracy and motion upscaling on the market.`
           };
@@ -397,13 +406,15 @@
       } else if (budget === "sweetspot") {
         winner = {
           badge: "King of the Sweet Spot (Best Overall Value)",
-          title: `Hisense U7N / TCL QM7 Mini-LED (${size}")`,
+          title: `Hisense U7N Mini-LED (${size}")`,
+          searchTerm: `Hisense U7N ${size} inch TV`,
           price: `$698 – $898`,
           reason: `The uncontested value champion recommended by both Rtings and Wirecutter. Gives you full-array Mini-LED local dimming, 144Hz native gaming, and vibrant HDR for under $900.`,
           bullets: ["Full-Array Mini-LED Local Dimming", "144Hz Gaming Refresh Rate", "Dolby Vision & HDR10+", "Google TV Interface"]
         };
         runnerUp = {
           title: `LG B4 OLED (${size}")`,
+          searchTerm: `LG B4 ${size} inch OLED TV`,
           price: `$998 – $1,198`,
           reason: `Entry into true OLED black levels and 4x HDMI 2.1 ports if you can stretch budget to $1,000.`
         };
@@ -411,13 +422,15 @@
         // Budget
         winner = {
           badge: "Best Budget Hero Under $600",
-          title: `Hisense U6N / TCL Q6 QLED (${size}")`,
+          title: `Hisense U6N QLED (${size}")`,
+          searchTerm: `Hisense U6N ${size} inch TV`,
           price: `$378 – $498`,
           reason: `Punches far above its price bracket with Quantum Dot color and full-array dimming. Delivers rich, colorful 4K HDR without the washed-out gray blacks of cheap store brands.`,
           bullets: ["Quantum Dot QLED Color", "Full Array Local Dimming", "Dolby Vision Support", "Google / Roku TV OS"]
         };
         runnerUp = {
           title: `Roku Plus Series 4K (${size}")`,
+          searchTerm: `Roku Plus Series ${size} inch 4K TV`,
           price: `$328 – $398`,
           reason: `Dead-simple interface with solid 4K HDR performance for casual everyday streaming.`
         };
@@ -452,9 +465,12 @@
       // Replace with your exact Amazon Associates tracking ID (default: whattvshouldw-20)
       const AMAZON_AFFILIATE_TAG = "whattvshouldw-20";
 
-      const cleanQuery = encodeURIComponent(winner.title);
+      const cleanQuery = encodeURIComponent(winner.searchTerm || winner.title);
+      const cleanAltQuery = encodeURIComponent(runnerUp.searchTerm || runnerUp.title);
+
       document.getElementById("btn-amazon").href = `https://www.amazon.com/s?k=${cleanQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
       document.getElementById("btn-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=${cleanQuery}`;
+      document.getElementById("btn-alt-amazon").href = `https://www.amazon.com/s?k=${cleanAltQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
