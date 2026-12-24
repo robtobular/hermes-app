@@ -177,21 +177,21 @@
       </div>
     </div>
 
-    <!-- Wizard Form (Steps 1-8) -->
+    <!-- Wizard Form -->
     <div id="wizard-view" class="hidden space-y-6">
       <!-- Progress Bar -->
       <div class="space-y-2">
-        <div class="flex justify-between text-xs text-slate-400 font-semibold">
-          <span id="step-label">Question 1 of 8</span>
-          <span id="step-percent">12% Complete</span>
+        <div class="flex justify-between text-xs text-[#8a8f98] font-medium mono">
+          <span id="step-label">Question 1 of 9</span>
+          <span id="step-percent">11% Complete</span>
         </div>
-        <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-          <div id="progress-fill" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 transition-all duration-300 w-1/8"></div>
+        <div class="h-1.5 w-full bg-[rgba(255,255,255,0.06)] rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-[#5e6ad2] transition-all duration-300 w-1/9"></div>
         </div>
       </div>
 
       <!-- Question Card Container -->
-      <div id="question-container" class="glass-card rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl animate-fade-in">
+      <div id="question-container" class="linear-card-elevated p-6 md:p-8 space-y-6 animate-fade-in text-left">
         <!-- Dynamic Question Content Injected by JS -->
       </div>
     </div>
@@ -307,9 +307,9 @@
           <div id="audio-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
             <div class="space-y-1.5">
               <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
-                <i class="fa-solid fa-volume-high text-[#7170ff] text-xs"></i> The Best Soundbar
+                <i class="fa-solid fa-volume-high text-[#7170ff] text-xs"></i> <span id="audio-title">The Best Soundbar</span>
               </span>
-              <p class="text-[#8a8f98] text-[11px] leading-relaxed">
+              <p id="audio-text" class="text-[#8a8f98] text-[11px] leading-relaxed">
                 Don't cheap out on audio now after dropping big money on a screen. Built-in TV speakers are tiny laptop drivers. Just get the <strong>Sonos Arc Ultra ($999)</strong> + <strong>Sub 4 ($799)</strong> and be set for the next decade.
               </p>
             </div>
@@ -540,6 +540,7 @@
           { val: "85", icon: "fa-ruler-horizontal", title: "12+ Feet", desc: "Optimal Size: 83 / 85-inch (Home Theater)" }
         ]
       },
+      // Question 3: Usage with Art TV Option
       {
         id: "usage",
         title: "What is your #1 primary use for this TV?",
@@ -548,6 +549,7 @@
           { val: "gaming", icon: "fa-gamepad", title: "PS5 / Xbox Series X / PC Gaming", desc: "Needs 120Hz/144Hz VRR, ALLM, 4x HDMI 2.1 ports, low input lag." },
           { val: "movies", icon: "fa-film", title: "Movies & High-End Streaming", desc: "Needs deep blacks, Dolby Vision, Filmmaker Mode, contrast." },
           { val: "sports", icon: "fa-football", title: "Live Sports & Broadcast", desc: "Needs fast motion processing, uniform panel, no motion blur." },
+          { val: "art", icon: "fa-palette", title: "Living Room Art & Decor (The 'Frame' Style)", desc: "Matte anti-glare screen, flush zero-gap wall bracket, customizable picture frame bezels." },
           { val: "casual", icon: "fa-tv", title: "Everyday Casual Watching", desc: "News, sitcoms, YouTube, simple reliable performance." }
         ]
       },
@@ -653,24 +655,24 @@
       let optionsHTML = "";
       q.options.forEach(opt => {
         optionsHTML += `
-          <button onclick="selectOption('${q.id}', '${opt.val}')" class="option-btn glass-card p-5 rounded-2xl text-left transition flex items-start gap-4 border border-slate-800 w-full group">
-            <div class="w-12 h-12 rounded-xl bg-slate-800 group-hover:bg-sky-500/20 text-sky-400 flex items-center justify-center text-lg shrink-0 transition">
+          <button onclick="selectOption('${q.id}', '${opt.val}')" class="option-btn linear-card hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.04)] p-4 sm:p-5 text-left transition flex items-start gap-4 border border-[rgba(255,255,255,0.08)] w-full group rounded-lg">
+            <div class="w-10 h-10 rounded-md bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] group-hover:border-[#7170ff]/40 text-[#7170ff] flex items-center justify-center text-base shrink-0 transition">
               <i class="fa-solid ${opt.icon}"></i>
             </div>
             <div class="space-y-1">
-              <div class="font-extrabold text-white text-base group-hover:text-sky-300 transition">${opt.title}</div>
-              <div class="text-xs text-slate-400 leading-relaxed">${opt.desc}</div>
+              <div class="font-medium text-[#f7f8f8] text-sm sm:text-base group-hover:text-white transition">${opt.title}</div>
+              <div class="text-xs text-[#8a8f98] leading-relaxed">${opt.desc}</div>
             </div>
           </button>
         `;
       });
 
       document.getElementById("question-container").innerHTML = `
-        <div class="space-y-2 text-center md:text-left">
-          <h2 class="text-2xl md:text-3xl font-black text-white">${q.title}</h2>
-          <p class="text-slate-400 text-sm">${q.subtitle}</p>
+        <div class="space-y-2 text-left">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#f7f8f8]">${q.title}</h2>
+          <p class="text-[#8a8f98] text-xs sm:text-sm leading-relaxed">${q.subtitle}</p>
         </div>
-        <div class="space-y-3 pt-2">
+        <div class="space-y-2.5 pt-2">
           ${optionsHTML}
         </div>
       `;
@@ -695,11 +697,56 @@
       const lighting = answers["lighting"] || "average";
       const usage = answers["usage"] || "movies";
       const brand = answers["brandpref"] || "nocare";
+      const angle = answers["angle"] || "straight";
 
       let winner = {};
       let runnerUp = {};
 
-      if (budget === "premium" || budget === "flagship") {
+      // Dynamic Affiliate Tag Configuration
+      const AMAZON_AFFILIATE_TAG = "whattvshouldw-20";
+
+      // Branch 1: Art TV / Decor Focus (Samsung The Frame vs TCL NXTFRAME vs Hisense CanvasTV)
+      if (usage === "art") {
+        if (brand === "tcl" || budget === "sweetspot" || budget === "budget" || brand === "value") {
+          winner = {
+            badge: "Best Value Art TV (The Frame Killer)",
+            title: `TCL NXTFRAME 4K QLED (${size}")`,
+            searchTerm: `TCL NXTFRAME ${size} inch TV`,
+            asin: size === "65" ? "B0D93355T1" : null,
+            price: `$899 – $1,199`,
+            reason: `TCL's brilliant answer to Samsung's Frame. It includes the magnetic 'Dawn Birch' wood frame and ultra-thin flush wall mount right in the box (saving you $200+ compared to Samsung). Features an anti-reflective matte display, 144Hz VRR refresh rate, and Google TV Art Mode.`,
+            bullets: ["Magnetic Wood Frame Included in Box", "Ultra-Slim Flush Wall Mount Included", "Matte Anti-Reflective Canvas Finish", "144Hz VRR Gaming & Google TV"],
+            lastYearModel: `Samsung The Frame (LS03D)`,
+            lastYearVerdict: `TCL delivers the exact same matte canvas aesthetic as Samsung, but includes the $200 magnetic frame in the box instead of charging extra.`
+          };
+          runnerUp = {
+            title: `Samsung The Frame (${size}")`,
+            searchTerm: `Samsung The Frame ${size} inch TV`,
+            asin: size === "65" ? "B0CY4NBL89" : null,
+            price: `$1,497 – $1,997`,
+            reason: `The original benchmark with One Connect Box and access to 2,500+ licensed museum art pieces.`
+          };
+        } else {
+          winner = {
+            badge: "The Benchmark Art TV (2026 Wirecutter Top Pick)",
+            title: `Samsung The Frame Pro (${size}")`,
+            searchTerm: `Samsung The Frame ${size} inch TV`,
+            asin: size === "65" ? "B0CY4NBL89" : null,
+            price: `$1,497 – $1,997`,
+            reason: `The undisputed king of living room aesthetics. Its Pantone-validated matte canvas finish completely eliminates glass glare, making art look genuinely painted. Uses a single hairline translucent cable down to the One Connect Box so zero wires show on your wall.`,
+            bullets: ["Pantone-Validated Matte Canvas Display", "One Connect Box (Single Invisible Cable)", "Slim-Fit Flush Wall Mount Included", "Motion Sensor Auto Art Display"],
+            lastYearModel: `Samsung The Frame (LS03B / LS03D)`,
+            lastYearVerdict: `YES. If you find last year's LS03D on clearance for $300-$500 less, buy it immediately. The matte anti-glare art panel is virtually identical.`
+          };
+          runnerUp = {
+            title: `TCL NXTFRAME QLED (${size}")`,
+            searchTerm: `TCL NXTFRAME ${size} inch TV`,
+            asin: size === "65" ? "B0D93355T1" : null,
+            price: `$899 – $1,199`,
+            reason: `Top alternative that includes the magnetic wood frame and flush bracket in the box for $500 less.`
+          };
+        }
+      } else if (budget === "premium" || budget === "flagship") {
         if (lighting === "bright") {
           if (brand === "sony") {
             winner = {
@@ -715,6 +762,7 @@
             runnerUp = {
               title: `Samsung S95H QD-OLED (${size}")`,
               searchTerm: `Samsung S95H ${size} inch OLED TV`,
+              asin: size === "65" ? "B0CX24T659" : null,
               price: `$1,898 – $2,398`,
               reason: `Samsung's 3rd-gen QD-OLED alternative with matte glare filter.`
             };
@@ -724,8 +772,9 @@
               badge: "Best Bright-Room Flagship (2026)",
               title: `Samsung S95H QD-OLED (${size}")`,
               searchTerm: `Samsung S95H ${size} inch OLED TV`,
+              asin: size === "65" ? "B0CX24T659" : null,
               price: `$1,898 – $2,398`,
-              reason: `In a bright room with daylight, the Samsung S95H is unmatched. Its 3rd-gen QD-OLED panel hits 2,200+ nits with a matte glare filter that destroys room reflections while preserving deep blacks.`,
+              reason: `In a bright room with daylight, the Samsung S95H is unmatched. Its 3rd-gen QD-OLED panel hits 2,200+ nits with a matte glare filter that destroys room reflections while preserving deep blacks.` + (angle === "wide" ? ` Its QD-OLED panel maintains 100% color saturation for your wide sectional seating.` : ``),
               bullets: ["2,200+ Nits Peak Glare-Crushing Brightness", "Matte Anti-Reflective Glare Filter", "165Hz VRR Refresh Rate", "Infinite Contrast & Quantum Dot Color"],
               lastYearModel: `Samsung S95D / S90D`,
               lastYearVerdict: `YES, absolutely. If you find last year's S90D or S95D on clearance for $400-$600 less, buy it immediately. The new S95H bumps refresh rate from 144Hz to 165Hz and adds ~15% peak brightness, which you will rarely notice outside direct side-by-side torture tests.`
@@ -739,13 +788,14 @@
           }
         } else {
           // Dark / Moderate room OLED
-          if (brand === "sony") {
+          if (brand === "sony" && usage !== "gaming") {
             winner = {
               badge: "Best Cinematic Cinema OLED (2026)",
               title: `Sony BRAVIA 8 OLED (${size}")`,
               searchTerm: `Sony BRAVIA 8 ${size} inch OLED TV`,
+              asin: size === "65" ? "B0CY4PFRXG" : null,
               price: `$1,698 – $2,198`,
-              reason: `For movie purists who love Sony's XR processor, the BRAVIA 8 delivers the most accurate cinematic tone mapping, film grain reproduction, and spatial sound on the market.`,
+              reason: `For movie purists who love Sony's XR processor, the BRAVIA 8 delivers the most accurate cinematic tone mapping, film grain reproduction, and spatial sound on the market.` + (angle === "wide" ? ` Perfect for your wide sectional—OLED pixels maintain pure color at 85° side angles.` : ``),
               bullets: ["Self-Lit OLED Infinite Contrast", "Sony Cognitive XR Processor", "Acoustic Surface Audio+ (Screen vibrates sound)", "Dolby Vision & IMAX Enhanced"],
               lastYearModel: `Sony A80L / A95L OLED`,
               lastYearVerdict: `YES. An A80L or A95L from last year looks 99% identical in a movie theater setting.`
@@ -753,17 +803,19 @@
             runnerUp = {
               title: `LG C6 OLED (${size}")`,
               searchTerm: `LG C6 ${size} inch OLED TV`,
+              asin: size === "65" ? "B0CV2K1Y1W" : null,
               price: `$1,496 – $1,896`,
               reason: `The #1 gaming alternative with 4x full HDMI 2.1 ports and lower input lag.`
             };
           } else {
             // Default LG C6
             winner = {
-              badge: "The Benchmark OLED (2026 Rtings Top Rated)",
+              badge: usage === "gaming" ? "The #1 Gaming & Movie OLED (Rtings Top Rated)" : "The Benchmark OLED (2026 Rtings Top Rated)",
               title: `LG C6 OLED (${size}")`,
               searchTerm: `LG C6 ${size} inch OLED TV`,
+              asin: size === "65" ? "B0CV2K1Y1W" : null,
               price: `$1,496 – $1,896`,
-              reason: `For movies and dark/moderately lit rooms, the LG C6 is the undisputed champion. Features LG's new Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports.`,
+              reason: `For movies, gaming, and dark/moderately lit rooms, the LG C6 is the undisputed champion. Features LG's Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports (crucial if you have both PS5 & Xbox).` + (angle === "wide" ? ` Flawless 180° viewing angles for wide sectional seating.` : ``),
               bullets: ["Self-Lit OLED Infinite Contrast", "4x HDMI 2.1 Ports (Up to 165Hz VRR)", "Alpha 10 AI Motion & Upscaling", "Dolby Vision & DTS:X Passthrough"],
               lastYearModel: `LG C5 / LG C4 OLED`,
               lastYearVerdict: `YES, 100%. If you can find an LG C4 or C5 on sale for under $1,200, snatch it up. The main difference on the new C6 is 165Hz (only relevant for extreme PC gaming vs 144Hz) and minor webOS speed boosts. For streaming movies, PS5, and sports, last year's C4/C5 looks 98% identical.`
@@ -782,8 +834,9 @@
             badge: "Best Sweet-Spot Value (TCL Flagship)",
             title: `TCL QM7L Mini-LED (${size}")`,
             searchTerm: `TCL QM7L ${size} inch TV`,
+            asin: size === "65" ? "B0CZSHTFCR" : null,
             price: `$648 – $798`,
-            reason: `TCL's QM7L gives you blazing 2,000-nit Mini-LED brightness, high zone counts, and clean Google TV OS for hundreds less than Korean brands.`,
+            reason: `TCL's QM7L gives you blazing 2,000-nit Mini-LED brightness, high zone counts, and clean Google TV OS for hundreds less than Korean brands.` + (usage === "gaming" ? ` Features 144Hz VRR and Game Accelerator.` : ``),
             bullets: ["High-Zone Mini-LED Local Dimming", "144Hz Native Refresh Rate", "IMAX Enhanced & Dolby Vision IQ", "Built-in Onkyo Subwoofer"],
             lastYearModel: `TCL QM7 / QM8`,
             lastYearVerdict: `YES. A last-generation QM7 or QM8 on sale is an incredible home theater bargain.`
@@ -791,6 +844,7 @@
           runnerUp = {
             title: `Hisense U7SG Mini-LED (${size}")`,
             searchTerm: `Hisense U7SG ${size} inch TV`,
+            asin: size === "65" ? "B0CV5X4ZFM" : null,
             price: `$698 – $898`,
             reason: `The #1 rival from Hisense with slightly faster gaming menus.`
           };
@@ -799,6 +853,7 @@
             badge: "King of the Sweet Spot (Best Overall Value 2026)",
             title: `Hisense U7SG Mini-LED (${size}")`,
             searchTerm: `Hisense U7SG ${size} inch TV`,
+            asin: size === "65" ? "B0CV5X4ZFM" : null,
             price: `$698 – $898`,
             reason: `The uncontested value champion on Rtings and Wirecutter. Combines full-array Mini-LED local dimming with 144Hz gaming refresh rate and high-peak HDR brightness for under $800.`,
             bullets: ["Full-Array Mini-LED Local Dimming", "144Hz Gaming Refresh Rate", "Dolby Vision IQ & HDR10+", "Google TV Fast Interface"],
@@ -808,6 +863,7 @@
           runnerUp = {
             title: `TCL QM7L Mini-LED (${size}")`,
             searchTerm: `TCL QM7L ${size} inch TV`,
+            asin: size === "65" ? "B0CZSHTFCR" : null,
             price: `$648 – $798`,
             reason: `Brilliant Mini-LED brightness and clean Google TV OS rivaling the Hisense.`
           };
@@ -853,26 +909,48 @@
       document.getElementById("alt-price").textContent = runnerUp.price;
       document.getElementById("alt-reason").textContent = runnerUp.reason;
 
-      // Dynamic Affiliate Tag Configuration
-      // Replace with your exact Amazon Associates tracking ID (default: whattvshouldw-20)
-      const AMAZON_AFFILIATE_TAG = "whattvshouldw-20";
-
-      // Accessory recommendations (Fixed unified static descriptions with live Amazon tag)
+      // Accessory recommendations (Dynamic Tiered Soundbar + Swivel Wall Mount + Cables)
       document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Mounting+Dream+TV+Wall+Mount&tag=${AMAZON_AFFILIATE_TAG}`;
       document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sanus+TV+Wall+Mount`;
-      document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B0DFK28LBB?tag=${AMAZON_AFFILIATE_TAG}`;
-      document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra`;
       document.getElementById("btn-cable-amazon").href = `https://www.amazon.com/s?k=certified+ultra+high+speed+hdmi+cable+48gbps&tag=${AMAZON_AFFILIATE_TAG}`;
       document.getElementById("btn-cable-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=HDMI+2.1+cable+48gbps`;
 
-      // Direct Amazon & Best Buy Product Search Queries
-      // Uses the exact single winner and single runner-up product terms
+      if (budget === "flagship" || budget === "premium") {
+        document.getElementById("audio-title").textContent = "The Best Soundbar (YOLO Setup)";
+        document.getElementById("audio-text").innerHTML = `Don't cheap out on audio now after dropping big money on a screen. Built-in TV speakers are tiny laptop drivers. Just get the <strong>Sonos Arc Ultra ($999)</strong> + <strong>Sub 4 ($799)</strong> for 9.1.4 Dolby Atmos and be set for the next decade.`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B0DFK28LBB?tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon ($999)`;
+        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra`;
+      } else if (budget === "sweetspot") {
+        document.getElementById("audio-title").textContent = "The Sweet-Spot Soundbar";
+        document.getElementById("audio-text").innerHTML = `Compact Dolby Atmos that punches way above its size. Plugs straight into your TV's HDMI eARC port for crystal-clear dialogue and punchy bass: <strong>Sonos Beam Gen 2 ($499)</strong>.`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B09G45Z9TC?tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon ($499)`;
+        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Beam+Gen+2`;
+      } else {
+        document.getElementById("audio-title").textContent = "The Budget Soundbar Hero";
+        document.getElementById("audio-text").innerHTML = `Wirecutter's #1 budget soundbar. Thin TV speakers fire backward against your drywall. For under $150, the <strong>Vizio V-Series 2.1 ($149)</strong> adds a dedicated wireless subwoofer and clear dialogue.`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/s?k=Vizio+V-Series+2.1+Soundbar&tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon ($149)`;
+        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Vizio+V-Series+Sound+Bar`;
+      }
+
+      // Direct Amazon & Best Buy Product Search / Direct ASIN Queries
       const cleanQuery = encodeURIComponent(winner.searchTerm);
       const cleanAltQuery = encodeURIComponent(runnerUp.searchTerm);
 
-      document.getElementById("btn-amazon").href = `https://www.amazon.com/s?k=${cleanQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
+      if (winner.asin) {
+        document.getElementById("btn-amazon").href = `https://www.amazon.com/dp/${winner.asin}?tag=${AMAZON_AFFILIATE_TAG}`;
+      } else {
+        document.getElementById("btn-amazon").href = `https://www.amazon.com/s?k=${cleanQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
+      }
       document.getElementById("btn-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=${cleanQuery}`;
-      document.getElementById("btn-alt-amazon").href = `https://www.amazon.com/s?k=${cleanAltQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
+
+      if (runnerUp.asin) {
+        document.getElementById("btn-alt-amazon").href = `https://www.amazon.com/dp/${runnerUp.asin}?tag=${AMAZON_AFFILIATE_TAG}`;
+      } else {
+        document.getElementById("btn-alt-amazon").href = `https://www.amazon.com/s?k=${cleanAltQuery}&tag=${AMAZON_AFFILIATE_TAG}`;
+      }
       document.getElementById("btn-alt-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=${cleanAltQuery}`;
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
