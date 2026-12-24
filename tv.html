@@ -149,10 +149,21 @@
                 <i class="fa-brands fa-amazon text-base"></i> View on Amazon
               </a>
               <a id="btn-bestbuy" href="#" target="_blank" class="px-5 py-3.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-blue-950 font-bold text-sm transition flex items-center justify-center gap-2 shadow-md">
-                <i class="fa-solid fa-tag text-base"></i> View on Best Buy
+                <i class="fa-solid fa-tag"></i> View on Best Buy
               </a>
-            </div>
-          </div>
+              </div>
+
+              <!-- "Will I Be Fine With Last Year's Model?" Card -->
+              <div id="last-year-box" class="mt-5 p-4 rounded-2xl bg-slate-950/70 border border-slate-800 text-left space-y-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-sky-400 uppercase tracking-wide">
+                <i class="fa-solid fa-clock-rotate-left"></i> Will I be fine with last year's model?
+              </div>
+              <div class="text-xs font-semibold text-slate-200">
+                Comparing against: <span id="last-year-name" class="text-white font-extrabold"></span>
+              </div>
+              <p id="last-year-verdict" class="text-[12px] text-slate-400 leading-relaxed"></p>
+              </div>
+              </div>
         </div>
       </div>
 
@@ -374,59 +385,67 @@
       if (budget === "premium" || budget === "flagship") {
         if (lighting === "bright") {
           winner = {
-            badge: "Best Bright-Room Flagship",
-            title: `Sony BRAVIA 7 Mini-LED (${size}")`,
-            searchTerm: `Sony BRAVIA 7 ${size} inch TV`,
-            price: `$1,498 – $1,898`,
-            reason: `In a bright room, you need high peak brightness to crush glare. This Mini-LED panel combines 2,000+ nits brightness with an anti-reflective coating, so you never get washed-out colors during daytime viewing.`,
-            bullets: ["2,000+ Nits Peak Brightness", "Anti-Reflective Glare Filter", "144Hz VRR Gaming Ready", "Dolby Vision & Atmos"]
+            badge: "Best Bright-Room Flagship (2026)",
+            title: `Samsung S95H / Sony BRAVIA 9 II (${size}")`,
+            searchTerm: `Samsung S95H ${size} inch OLED TV`,
+            price: `$1,898 – $2,398`,
+            reason: `In a bright room with daylight, the Samsung S95H is unmatched. Its 3rd-gen QD-OLED panel hits 2,200+ nits with a matte glare filter that destroys room reflections while preserving deep blacks.`,
+            bullets: ["2,200+ Nits Peak Glare-Crushing Brightness", "Matte Anti-Reflective Glare Filter", "165Hz VRR Refresh Rate", "Infinite Contrast & Quantum Dot Color"],
+            lastYearModel: `Samsung S95D / Sony BRAVIA 7`,
+            lastYearVerdict: `YES, absolutely. If you find last year's S90D or S95D on clearance for $400-$600 less, buy it immediately. The new S95H bumps refresh rate from 144Hz to 165Hz and adds ~15% peak brightness, which you will rarely notice outside direct side-by-side torture tests.`
           };
           runnerUp = {
-            title: `Hisense U8N Mini-LED (${size}")`,
-            searchTerm: `Hisense U8N ${size} inch TV`,
-            price: `$998 – $1,298`,
-            reason: `Blinding 3,000-nit Mini-LED peak brightness at a lower price tag, making it practically immune to direct sunlight.`
+            title: `Hisense U8SG Mini-LED (${size}")`,
+            searchTerm: `Hisense U8SG ${size} inch TV`,
+            price: `$1,098 – $1,398`,
+            reason: `Blinding 3,500-nit Mini-LED peak brightness at half the price of flagship OLEDs, practically immune to direct sun.`
           };
         } else {
           winner = {
-            badge: "The Gold Standard OLED (Rtings #1 Rated)",
-            title: `LG C4 OLED (${size}")`,
-            searchTerm: `LG C4 ${size} inch OLED TV`,
-            price: `$1,396 – $1,796`,
-            reason: `For movies and dark/average rooms, nothing touches LG's self-lit OLED pixels. You get infinite contrast, perfect true blacks, 144Hz gaming with 0.1ms response time, and 4x HDMI 2.1 ports.`,
-            bullets: ["Self-Lit OLED Infinite Contrast", "4x Full Bandwidth HDMI 2.1 Ports", "0.1ms Instant Response Time", "Dolby Vision & Atmos Support"]
+            badge: "The Benchmark OLED (2026 Rtings Top Rated)",
+            title: `LG C6 OLED (${size}")`,
+            searchTerm: `LG C6 ${size} inch OLED TV`,
+            price: `$1,496 – $1,896`,
+            reason: `For movies and dark/moderately lit rooms, the LG C6 is the undisputed champion. Features LG's new Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports.`,
+            bullets: ["Self-Lit OLED Infinite Contrast", "4x HDMI 2.1 Ports (Up to 165Hz VRR)", "Alpha 10 AI Motion & Upscaling", "Dolby Vision & DTS:X Passthrough"],
+            lastYearModel: `LG C5 / LG C4 OLED`,
+            lastYearVerdict: `YES, 100%. If you can find an LG C4 or C5 on sale for under $1,200, snatch it up. The main difference on the new C6 is 165Hz (only relevant for extreme PC gaming vs 144Hz) and minor webOS speed boosts. For streaming movies, PS5, and sports, last year's C4/C5 looks 98% identical.`
           };
           runnerUp = {
-            title: `Sony Bravia 8 OLED (${size}")`,
-            searchTerm: `Sony Bravia 8 ${size} inch OLED TV`,
-            price: `$1,698 – $2,198`,
-            reason: `Sony's elite XR processor provides the best cinematic color accuracy and motion upscaling on the market.`
+            title: `LG B6 OLED (${size}")`,
+            searchTerm: `LG B6 ${size} inch OLED TV`,
+            price: `$1,098 – $1,298`,
+            reason: `Delivers the exact same inky OLED blacks and 4x HDMI 2.1 ports for $400 less by skipping 165Hz PC refresh rates.`
           };
         }
       } else if (budget === "sweetspot") {
         winner = {
-          badge: "King of the Sweet Spot (Best Overall Value)",
-          title: `Hisense U7N Mini-LED (${size}")`,
-          searchTerm: `Hisense U7N ${size} inch TV`,
+          badge: "King of the Sweet Spot (Best Overall Value 2026)",
+          title: `Hisense U7SG Mini-LED (${size}")`,
+          searchTerm: `Hisense U7SG ${size} inch TV`,
           price: `$698 – $898`,
-          reason: `The uncontested value champion recommended by both Rtings and Wirecutter. Gives you full-array Mini-LED local dimming, 144Hz native gaming, and vibrant HDR for under $900.`,
-          bullets: ["Full-Array Mini-LED Local Dimming", "144Hz Gaming Refresh Rate", "Dolby Vision & HDR10+", "Google TV Interface"]
+          reason: `The uncontested value champion on Rtings and Wirecutter. Combines full-array Mini-LED local dimming with 144Hz gaming refresh rate and high-peak HDR brightness for under $800.`,
+          bullets: ["Full-Array Mini-LED Local Dimming", "144Hz Gaming Refresh Rate", "Dolby Vision IQ & HDR10+", "Google TV Fast Interface"],
+          lastYearModel: `Hisense U7N / TCL QM7`,
+          lastYearVerdict: `YES. Last year's U7N or TCL QM7 is one of the best clearance buys in television history. The U7SG adds slightly more dimming zones, but if the U7N is sitting on a shelf for $550, buy last year's model and keep the $200 in your pocket.`
         };
         runnerUp = {
-          title: `LG B4 OLED (${size}")`,
-          searchTerm: `LG B4 ${size} inch OLED TV`,
-          price: `$998 – $1,198`,
-          reason: `Entry into true OLED black levels and 4x HDMI 2.1 ports if you can stretch budget to $1,000.`
+          title: `TCL QM7L Mini-LED (${size}")`,
+          searchTerm: `TCL QM7L ${size} inch TV`,
+          price: `$648 – $798`,
+          reason: `Brilliant Mini-LED brightness and clean Google TV OS rivaling the Hisense.`
         };
       } else {
         // Budget
         winner = {
-          badge: "Best Budget Hero Under $600",
-          title: `Hisense U6N QLED (${size}")`,
-          searchTerm: `Hisense U6N ${size} inch TV`,
-          price: `$378 – $498`,
-          reason: `Punches far above its price bracket with Quantum Dot color and full-array dimming. Delivers rich, colorful 4K HDR without the washed-out gray blacks of cheap store brands.`,
-          bullets: ["Quantum Dot QLED Color", "Full Array Local Dimming", "Dolby Vision Support", "Google / Roku TV OS"]
+          badge: "Best Budget Hero (2026)",
+          title: `Hisense U6SF Pro / TCL QM6K (${size}")`,
+          searchTerm: `Hisense U6SF ${size} inch TV`,
+          price: `$398 – $498`,
+          reason: `Punches way above its price tag with Quantum Dot color and local dimming. Delivers rich, colorful 4K HDR without the washed-out gray blacks of cheap store brands.`,
+          bullets: ["Quantum Dot QLED Color", "Local Dimming Zones", "Dolby Vision Support", "Google TV OS"],
+          lastYearModel: `Hisense U6N / TCL Q6`,
+          lastYearVerdict: `YES. Budget TVs change very little year-over-year. A discounted U6N from last year will look identical to this year's model for Netflix and YouTube streaming.`
         };
         runnerUp = {
           title: `Roku Plus Series 4K (${size}")`,
@@ -440,6 +459,15 @@
       document.getElementById("res-title").textContent = winner.title;
       document.getElementById("res-price").textContent = winner.price;
       document.getElementById("res-reason").textContent = winner.reason;
+
+      // Populate "Will I be fine with last year's model?"
+      if (winner.lastYearModel) {
+        document.getElementById("last-year-name").textContent = winner.lastYearModel;
+        document.getElementById("last-year-verdict").textContent = winner.lastYearVerdict;
+        document.getElementById("last-year-box").classList.remove("hidden");
+      } else {
+        document.getElementById("last-year-box").classList.add("hidden");
+      }
 
       const highlightsEl = document.getElementById("res-highlights");
       highlightsEl.innerHTML = winner.bullets.map(b => `<div class="flex items-center gap-1.5"><i class="fa-solid fa-check text-emerald-400"></i> ${b}</div>`).join("");
