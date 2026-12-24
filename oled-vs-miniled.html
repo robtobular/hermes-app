@@ -3,118 +3,198 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OLED vs. Mini-LED in a Bright Room: The 2-Minute Decision Guide | WhatTVshouldWeBuy.com</title>
+  <title>OLED vs. Mini-LED in a Bright Room: The 2-Minute Decision Guide | WhatTVShouldWeBuy.com</title>
   <meta name="description" content="Stop reading 40-page forum threads. Here is the definitive, no-BS comparison between OLED and Mini-LED for bright, sunlit living rooms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glass-card { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    :root {
+      --bg: #08090a;
+      --panel: #0f1011;
+      --surface: #141516;
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-std: rgba(255, 255, 255, 0.08);
+      --text-primary: #f7f8f8;
+      --text-secondary: #d0d6e0;
+      --text-muted: #8a8f98;
+      --accent: #5e6ad2;
+      --accent-bright: #7170ff;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: "cv01", "ss03";
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .linear-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-std);
+      border-radius: 8px;
+    }
+    .linear-card-elevated {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+    .linear-pill {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .linear-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen py-8 px-4 sm:px-6 flex flex-col justify-between selection:bg-[#5e6ad2] selection:text-white">
 
-  <!-- Header -->
-  <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="/hermes-app/tv.html" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg">
-          <i class="fa-solid fa-tv"></i>
-        </div>
-        <span class="font-extrabold text-base tracking-tight text-white">WhatTVShouldWeBuy<span class="text-sky-400">.com</span></span>
-      </a>
-      <a href="/hermes-app/tv.html" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition inline-flex items-center gap-1.5 shadow-md">
-        <span>Take 60s Quiz</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
-    </div>
-  </header>
+  <!-- Document Canvas -->
+  <div class="max-w-3xl mx-auto w-full space-y-8">
 
-  <!-- Article Container -->
-  <main class="max-w-3xl mx-auto px-4 py-10 md:py-14 space-y-8">
-
-    <div class="space-y-4">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30">
-        <i class="fa-solid fa-sun text-amber-400"></i> No-BS Decision Guide #1
+    <!-- Header bar -->
+    <header class="flex items-center justify-between border-b border-[rgba(255,255,255,0.06)] pb-5">
+      <div class="flex items-center gap-3">
+        <a href="https://whattvshouldwebuy.com" class="flex items-center gap-2.5 text-xs text-[#8a8f98] hover:text-[#f7f8f8] transition">
+          <div class="w-6 h-6 rounded-md bg-[#5e6ad2] flex items-center justify-center text-white text-[11px] font-bold">
+            <i class="fa-solid fa-tv"></i>
+          </div>
+          <span class="font-medium tracking-tight">WhatTVShouldWeBuy<span class="text-[#7170ff]">.com</span></span>
+        </a>
+        <span class="text-[rgba(255,255,255,0.2)]">/</span>
+        <span class="mono text-[11px] text-[#8a8f98]">decision-guide</span>
       </div>
-      <h1 class="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
+
+      <div>
+        <a href="https://whattvshouldwebuy.com" class="px-3.5 py-1.5 rounded-md text-xs font-medium text-white bg-[#5e6ad2] hover:bg-[#7170ff] transition inline-flex items-center gap-1.5 shadow-sm">
+          <span>Take 60s Quiz</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Guide Hero -->
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 text-[10px] font-medium tracking-wider uppercase text-[#8a8f98] mono">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7170ff]"></span> Decision Guide #1 • 2026 Reference
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-[-0.04em] text-[#f7f8f8] leading-tight">
         OLED vs. Mini-LED in a Bright Room: The 2-Minute Answer
       </h1>
-      <p class="text-slate-400 text-sm md:text-base leading-relaxed">
-        Updated December 2026 • Based on Rtings & Wirecutter lab measurements • Zero sponsor bias
+      <p class="text-xs sm:text-sm text-[#8a8f98] leading-relaxed max-w-2xl">
+        Stop reading 40-page forum threads. Based on objective Rtings CR-100 colorimeter measurements and direct living room glare tests.
       </p>
     </div>
 
     <!-- The 15-Second Verdict Box -->
-    <div class="glass-card rounded-2xl p-6 md:p-8 border-l-4 border-l-sky-400 space-y-3 bg-gradient-to-r from-sky-950/30 to-slate-900">
-      <span class="text-xs font-bold uppercase tracking-widest text-sky-400 block">The 15-Second Verdict</span>
-      <h2 class="text-xl md:text-2xl font-black text-white">Direct sunlight streaming across your screen? Buy Mini-LED. Everything else? Buy OLED.</h2>
-      <p class="text-slate-300 text-sm leading-relaxed">
-        If you have unshaded windows directly opposite your TV or lamps reflecting in the glass, <strong>Mini-LED (Sony Bravia 7/9 or Hisense U8N)</strong> wins because it hits 2,000–3,000 nits of brute-force brightness. If you have blinds, curtains, or do 80% of your movie watching after 6:00 PM, <strong>OLED (LG C4 or Samsung S90D)</strong> is vastly superior in picture quality.
+    <div class="linear-card-elevated p-6 space-y-3 border-l-2 border-l-[#7170ff]">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#7170ff] mono">The 15-Second Verdict</span>
+        <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">Definitive Rule</span>
+      </div>
+      <h2 class="text-xl sm:text-2xl font-semibold text-[#f7f8f8] tracking-[-0.02em]">
+        Direct sunbeams hitting the screen? Buy Mini-LED. Everything else? Buy OLED.
+      </h2>
+      <p class="text-xs sm:text-sm text-[#d0d6e0] leading-relaxed">
+        If you have unshaded south-facing windows directly opposite the TV or daytime glare lamps reflecting off glass, <strong>Mini-LED (Sony BRAVIA 9 or Hisense U8SG)</strong> wins because it hits 2,000–3,000 nits of brute-force brightness. If you have blinds or do 80% of your viewing after 6:00 PM, <strong>OLED (LG C6 or Samsung S95H)</strong> is vastly superior in picture quality.
       </p>
     </div>
 
-    <!-- Comparison Breakdown -->
-    <div class="space-y-6 pt-4 text-slate-300 leading-relaxed text-base">
-      <h3 class="text-2xl font-bold text-white">Why People Regret Buying OLED in Bright Rooms</h3>
-      <p>
-        OLED produces the prettiest picture on earth in a dark room because every pixel turns completely off to create pure, true black. But standard OLED panels peak around 800 to 1,000 nits. When direct Minnesota sunshine floods through south-facing windows, dark movie scenes (like <em>The Batman</em> or <em>Dune</em>) turn into a mirror of your living room furniture.
-      </p>
+    <!-- Deep-Dive Breakdown -->
+    <div class="space-y-4 text-xs sm:text-sm text-[#d0d6e0] leading-relaxed">
+      <div class="linear-card p-5 space-y-2">
+        <h3 class="text-base font-semibold text-[#f7f8f8]">Why People Regret Buying OLED in Bright Rooms</h3>
+        <p class="text-[#8a8f98] text-xs leading-relaxed">
+          Standard OLEDs peak around 800 to 1,100 nits. When direct sunshine floods through large windows, dark movie scenes turn into a mirror of your coffee table and couch. If your room can't be shaded, daytime viewing becomes frustrating.
+        </p>
+      </div>
 
-      <h3 class="text-2xl font-bold text-white">Why People Regret Buying Cheap Mini-LEDs</h3>
-      <p>
-        Cheap LED TVs brag about brightness, but in a dark room with white subtitles on a black screen, you get a distracting milky-gray halo called "blooming." If you buy Mini-LED, you must buy a panel with <strong>Full-Array Local Dimming (thousands of zones)</strong> like the TCL QM8 or Sony Bravia 7 so blacks stay black.
-      </p>
+      <div class="linear-card p-5 space-y-2">
+        <h3 class="text-base font-semibold text-[#f7f8f8]">Why People Regret Buying Cheap Mini-LEDs</h3>
+        <p class="text-[#8a8f98] text-xs leading-relaxed">
+          Cheap LED TVs boast about high brightness numbers, but in a dim room with white subtitles on a dark background, you see distracting milky-gray halos called "blooming." If you buy Mini-LED, stick to verified high-zone local dimming panels like the <strong>Sony BRAVIA 7 / 9</strong> or <strong>Hisense U7SG / U8SG</strong>.
+        </p>
+      </div>
+    </div>
 
-      <!-- Head to Head Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-          <div class="text-sky-400 font-black text-lg flex items-center gap-2">
-            <i class="fa-solid fa-moon"></i> Buy OLED If:
+    <!-- 2026 Model Recommendation Cards -->
+    <div class="space-y-3 pt-2">
+      <div class="flex items-center justify-between">
+        <div class="text-xs font-semibold tracking-[-0.01em] text-[#f7f8f8] uppercase mono">
+          Verified 2026 Top Picks
+        </div>
+        <span class="mono text-[10px] text-[#8a8f98]">1-Click Buy Links</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="linear-card p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-1">
+            <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">Best Dark / Moderate Room</span>
+            <h4 class="text-base font-semibold text-[#f7f8f8]">LG C6 OLED (65")</h4>
+            <p class="text-[11px] text-[#8a8f98]">Perfect inky blacks, 165Hz gaming, 4x HDMI 2.1 ports, infinite contrast.</p>
           </div>
-          <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
-            <li>You watch sports/movies mostly at night or in basements.</li>
-            <li>You have wide sectional seating (OLED has flawless side viewing).</li>
-            <li>You own a PS5 / PC (0.1ms instant pixel response).</li>
-            <li><strong>Our Pick:</strong> LG C4 OLED (65" ~$1,496)</li>
-          </ul>
+          <div class="pt-2 flex items-center gap-2">
+            <a href="https://www.amazon.com/dp/B0GRK5D3RW?tag=whattvshouldw-20" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
+            </a>
+            <a href="https://www.bestbuy.com/site/searchpage.jsp?st=LG+C6+OLED+65" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-tag"></i> Best Buy
+            </a>
+          </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-          <div class="text-amber-400 font-black text-lg flex items-center gap-2">
-            <i class="fa-solid fa-sun"></i> Buy Mini-LED If:
+        <div class="linear-card p-4 space-y-3 flex flex-col justify-between">
+          <div class="space-y-1">
+            <span class="linear-tag text-sky-400 border-sky-500/20 bg-sky-500/10">Best Bright Sunlit Room</span>
+            <h4 class="text-base font-semibold text-[#f7f8f8]">Sony BRAVIA 7 / 9 Mini-LED (65")</h4>
+            <p class="text-[11px] text-[#8a8f98]">2,000+ nits brute-force brightness, class-leading XR processing, glare filter.</p>
           </div>
-          <ul class="text-xs text-slate-300 space-y-2 list-disc list-inside">
-            <li>Your TV faces floor-to-ceiling windows with glare.</li>
-            <li>You leave news channels or ESPN ticker bars on all day (0% burn-in).</li>
-            <li>You want 75" or 85" picture size on a realistic budget.</li>
-            <li><strong>Our Pick:</strong> Hisense U8N / Sony Bravia 7</li>
-          </ul>
+          <div class="pt-2 flex items-center gap-2">
+            <a href="https://www.amazon.com/s?k=Sony+BRAVIA+7+65+inch+TV&tag=whattvshouldw-20" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
+            </a>
+            <a href="https://www.bestbuy.com/site/searchpage.jsp?st=Sony+BRAVIA+7+65" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-tag"></i> Best Buy
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- CTA Funnel Box -->
-    <div class="text-center p-8 rounded-3xl bg-gradient-to-tr from-sky-500/20 via-slate-900 to-indigo-600/20 border border-sky-500/30 space-y-4 shadow-2xl">
-      <h3 class="text-2xl md:text-3xl font-black text-white">Still not sure which one fits your exact room?</h3>
-      <p class="text-slate-400 text-sm max-w-md mx-auto">
-        Don't guess. Answer 8 quick questions about your room layout and budget, and we'll calculate your exact model and size.
+    <!-- Funnel Back to Main Quiz -->
+    <div class="linear-card-elevated p-6 text-center space-y-3">
+      <h3 class="text-lg font-semibold text-[#f7f8f8]">Still wondering what fits your exact room?</h3>
+      <p class="text-xs text-[#8a8f98] max-w-md mx-auto">
+        Answer 8 quick questions about your room lighting, seating distance, and budget for a personalized 1-model verdict.
       </p>
-      <div>
-        <a href="/hermes-app/tv.html" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 text-white font-extrabold text-base shadow-xl inline-flex items-center gap-2 transform hover:scale-105 transition">
-          <span>Start the 60-Second TV Quiz</span>
-          <i class="fa-solid fa-arrow-right"></i>
+      <div class="pt-1">
+        <a href="https://whattvshouldwebuy.com" class="px-6 py-2.5 rounded-md bg-[#5e6ad2] hover:bg-[#7170ff] text-white font-medium text-xs transition inline-flex items-center gap-2 shadow-lg shadow-[#5e6ad2]/20">
+          <span>Take the 60-Second Quiz</span>
+          <i class="fa-solid fa-arrow-right text-[10px]"></i>
         </a>
       </div>
     </div>
 
-  </main>
+    <!-- Footer Meta -->
+    <footer class="border-t border-[rgba(255,255,255,0.06)] pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#8a8f98]">
+      <div>
+        © 2026 WhatTVShouldWeBuy.com • Jargon-Free TV Decision Engine
+      </div>
+      <div class="mono text-[10px]">
+        Rtings & Wirecutter Reference Standards
+      </div>
+    </footer>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-    © 2026 WhatTVShouldWeBuy.com • Jargon-Free Decision Engine
-  </footer>
+  </div>
 
 </body>
 </html>
