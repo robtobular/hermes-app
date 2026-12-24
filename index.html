@@ -4,35 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What TV Should We Buy? | The No-BS TV Recommendation Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glass-card { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-    .option-btn:hover { border-color: #38bdf8; transform: translateY(-2px); }
-    .option-btn.selected { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); }
-    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    :root {
+      --bg: #08090a;
+      --panel: #0f1011;
+      --surface: #141516;
+      --border-subtle: rgba(255, 255, 255, 0.05);
+      --border-std: rgba(255, 255, 255, 0.08);
+      --text-primary: #f7f8f8;
+      --text-secondary: #d0d6e0;
+      --text-muted: #8a8f98;
+      --accent: #5e6ad2;
+      --accent-bright: #7170ff;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings: "cv01", "ss03";
+      background-color: var(--bg);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .linear-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-std);
+      border-radius: 8px;
+    }
+    .linear-card-elevated {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+    }
+    .option-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-std);
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .option-btn.selected {
+      border-color: #7170ff;
+      background: rgba(113, 112, 255, 0.1);
+      box-shadow: 0 0 0 1px #7170ff;
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#5e6ad2] selection:text-white">
 
   <!-- Header -->
-  <header class="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white font-black text-xl shadow-lg shadow-sky-500/20">
+  <header class="border-b border-[rgba(255,255,255,0.06)] bg-[#08090a]/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div onclick="goHome()" class="flex items-center gap-2.5 text-xs text-[#8a8f98] hover:text-[#f7f8f8] transition group cursor-pointer" title="Return to start">
+        <div class="w-7 h-7 rounded-md bg-[#5e6ad2] flex items-center justify-center text-white text-xs font-bold group-hover:bg-[#7170ff] transition">
           <i class="fa-solid fa-tv"></i>
         </div>
         <div>
-          <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-sky-400 bg-clip-text text-transparent">WhatTVShouldWeBuy<span class="text-sky-400">.com</span></span>
-          <span class="block text-[10px] text-slate-400 font-medium uppercase tracking-widest">Zero Fluff • Rtings & Wirecutter Data</span>
+          <span class="font-medium text-sm tracking-tight text-[#f7f8f8]">WhatTVShouldWeBuy<span class="text-[#7170ff]">.com</span></span>
+          <span class="block text-[10px] text-[#8a8f98] mono">Zero Fluff • Rtings & Wirecutter Spec</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 2026 TV Guide
+        <button onclick="goHome()" class="text-[11px] mono text-[#8a8f98] hover:text-white px-2.5 py-1 rounded linear-pill transition">
+          Start Over
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 2026 Engine
         </span>
       </div>
     </div>
@@ -42,40 +88,40 @@
   <main class="max-w-3xl mx-auto px-4 py-8 md:py-12 flex-1 w-full">
 
     <!-- Hero / Intro (Step 0) -->
-    <div id="intro-view" class="text-center space-y-6 animate-fade-in">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/30">
-        <i class="fa-solid fa-bolt"></i> Stop 12 Hours of TV Forum Research
+    <div id="intro-view" class="text-center space-y-6 animate-fade-in max-w-2xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[11px] font-medium mono bg-[rgba(255,255,255,0.04)] text-[#8a8f98] border border-[rgba(255,255,255,0.08)]">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#7170ff]"></span> Stop 12 Hours of TV Forum Research
       </div>
-      <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+      <h1 class="text-3xl md:text-5xl font-semibold tracking-[-0.04em] text-[#f7f8f8] leading-tight">
         Tell us about your room.<br>
-        <span class="bg-gradient-to-r from-sky-400 via-indigo-300 to-cyan-400 bg-clip-text text-transparent">We'll tell you the exact TV to buy.</span>
+        <span class="text-[#8a8f98]">We'll tell you the exact TV to buy.</span>
       </h1>
-      <p class="text-slate-300 text-lg md:text-xl font-bold max-w-xl mx-auto leading-snug">
+      <p class="text-base md:text-lg font-medium text-[#d0d6e0] leading-snug">
         If "Quantum Dot Organic Light-Emitting Diodes" makes you want to keel over and die, you're in the right place.
       </p>
-      <p class="text-slate-400 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
+      <p class="text-xs md:text-sm text-[#8a8f98] leading-relaxed max-w-lg mx-auto">
         Answer 8 quick questions about your room lighting, seating, and budget. We translate hundreds of lab tests from Rtings & Wirecutter into one definitive recommendation.
       </p>
 
-      <div class="pt-4">
-        <button onclick="startWizard()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-lg shadow-xl shadow-sky-500/25 transition transform hover:scale-[1.02] active:scale-[0.98] inline-flex items-center gap-3">
+      <div class="pt-2">
+        <button onclick="startWizard()" class="px-6 py-3 rounded-md bg-[#5e6ad2] hover:bg-[#7170ff] text-white font-medium text-sm transition inline-flex items-center gap-2.5 shadow-lg shadow-[#5e6ad2]/20">
           <span>Start 60-Second Quiz</span>
-          <i class="fa-solid fa-arrow-right"></i>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
         </button>
       </div>
 
-      <div class="grid grid-cols-3 gap-3 pt-8 max-w-md mx-auto text-xs text-slate-400">
-        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-          <i class="fa-solid fa-clock text-sky-400 mb-1 block text-sm"></i>
-          <span class="font-bold text-white">60 Seconds</span>
+      <div class="grid grid-cols-3 gap-3 pt-6 text-xs text-[#8a8f98]">
+        <div class="linear-card p-3">
+          <i class="fa-solid fa-clock text-[#7170ff] mb-1 block text-sm"></i>
+          <span class="font-medium text-[#f7f8f8] block">60 Seconds</span>
         </div>
-        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-          <i class="fa-solid fa-flask text-sky-400 mb-1 block text-sm"></i>
-          <span class="font-bold text-white">Lab-Tested Data</span>
+        <div class="linear-card p-3">
+          <i class="fa-solid fa-flask text-[#7170ff] mb-1 block text-sm"></i>
+          <span class="font-medium text-[#f7f8f8] block">Lab-Tested</span>
         </div>
-        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-          <i class="fa-solid fa-tag text-sky-400 mb-1 block text-sm"></i>
-          <span class="font-bold text-white">Price Matched</span>
+        <div class="linear-card p-3">
+          <i class="fa-solid fa-tag text-[#7170ff] mb-1 block text-sm"></i>
+          <span class="font-medium text-[#f7f8f8] block">Live Pricing</span>
         </div>
       </div>
 
@@ -200,32 +246,114 @@
       </div>
 
       <!-- $1 Cheat Sheet Upsell Card -->
-      <div class="rounded-3xl p-6 md:p-8 bg-gradient-to-br from-indigo-950/90 via-slate-900 to-sky-950/90 border border-indigo-500/40 text-center space-y-4 shadow-2xl">
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
-          ⭐ The 5-Minute Unboxing & Picture Setup Guide ($1.00)
-        </span>
-        <h3 class="text-2xl font-black text-white">Want the exact picture settings for this TV?</h3>
-        <p class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
-          Out-of-the-box factory settings make movies look like cheap soap operas. Unlock our 1-page setup checklist to turn off factory brightness limiters, fix motion smoothing, and optimize for gaming in 5 minutes.
-        </p>
-        <button onclick="alert('Stripe 1-click Apple/Google Pay checkout ($1.00) connects here!')" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:from-sky-300 hover:to-indigo-400 text-slate-950 font-extrabold text-sm transition shadow-xl inline-flex items-center gap-2 transform hover:scale-105">
-          <i class="fa-solid fa-lock-open"></i> Unlock 5-Minute Setup Guide ($1.00)
-        </button>
+      <div class="linear-card-elevated p-6 text-left space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="linear-tag text-[#7170ff] border-[#7170ff]/30 bg-[#7170ff]/10">
+            $1.00 Reference Guide
+          </span>
+          <span class="mono text-[10px] text-[#8a8f98]">Instant PDF</span>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-[#f7f8f8] tracking-[-0.02em]">The 5-Minute Unboxing & Picture Setup Guide</h3>
+          <p class="text-[#8a8f98] text-xs leading-relaxed mt-1">
+            Standard factory presets artificially crush contrast and create soap-opera motion artifacts. Follow this 1-page reference checklist to turn off brightness limiters and set reference D65 cinema picture in 5 minutes.
+          </p>
+        </div>
+        <a href="https://whattvshouldwebuy.com/setup.html" class="px-5 py-2.5 rounded-md bg-[#5e6ad2] hover:bg-[#7170ff] text-white font-medium text-xs transition shadow-md inline-flex items-center gap-2">
+          <i class="fa-solid fa-lock-open text-[11px]"></i> View 5-Minute Setup Spec ($1.00)
+        </a>
       </div>
 
-      <!-- Retake Quiz Button -->
-      <div class="text-center pt-4">
-        <button onclick="startWizard()" class="text-xs font-bold text-slate-400 hover:text-white underline">
-          ← Start over with different answers
-        </button>
+      <!-- Bullsh*t Translator / Sarcastic Specs Section -->
+      <div class="linear-card-elevated p-6 text-left space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
+            <i class="fa-solid fa-bullhorn"></i> The TV Jargon Bullsh*t Translator
+          </div>
+          <span class="mono text-[10px] text-[#8a8f98]">Plain English</span>
+        </div>
+        <p class="text-xs text-[#8a8f98]">
+          TV marketing departments get paid six figures to invent words that make $800 LED screens sound like NASA quantum satellites. Here is what those specs actually mean:
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"Motion Rate 240 / TruMotion"</span>
+              <span class="linear-tag text-rose-400 border-rose-500/20 bg-rose-500/10">Fake Math</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              It’s a 120Hz panel (or sometimes just a 60Hz panel) flashing the backlight really fast to double the number on the box. It turns Martin Scorsese films into daytime episodes of <em>Days of Our Lives</em>. Turn it off.
+            </p>
+          </div>
+
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"Quantum Dot / QLED"</span>
+              <span class="linear-tag text-amber-400 border-amber-500/20 bg-amber-500/10">Fancy Rust</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              They put a microscopic sheet of glowing nanocrystals in front of a regular backlight so reds look like ripe strawberries instead of faded tomatoes. It’s still an LCD screen. Nice to have, but don't mortgage your house for it.
+            </p>
+          </div>
+
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"Infinite Contrast Ratio"</span>
+              <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">Actually Real</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              On OLEDs, black pixels literally shut completely off. Zero light. Mathematically, any number divided by zero is infinity. Sounds like snake oil, but it’s the one spec that actually looks jaw-dropping in a dark room.
+            </p>
+          </div>
+
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"3,000 Nits Peak Brightness"</span>
+              <span class="linear-tag text-sky-400 border-sky-500/20 bg-sky-500/10">Retina Burner</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              A "nit" is literally the light of one wax candle. 3,000 nits means 3,000 candles pointed directly into your eyeballs. Only useful if your living room has floor-to-ceiling unshaded windows and you enjoy tanning while watching football.
+            </p>
+          </div>
+
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"AI Neural Processor 4K"</span>
+              <span class="linear-tag text-[#7170ff] border-[#7170ff]/20 bg-[#7170ff]/10">Marketing Fluff</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              A computer chip doing sharpening and contrast smoothing so 720p cable feeds don’t look like mush on an 85-inch screen. Sony’s is genuinely great; everyone else slapped "AI" on the box because it's 2026.
+            </p>
+          </div>
+
+          <div class="linear-card p-3 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-[#f7f8f8]">"Built-in 60W Dolby Atmos Sound"</span>
+              <span class="linear-tag text-rose-400 border-rose-500/20 bg-rose-500/10">Pure Fiction</span>
+            </div>
+            <p class="text-[11px] text-[#8a8f98] leading-relaxed">
+              Physics is undefeated. Your TV is 0.4 inches thick. Two quarter-sized laptop speakers firing downward against your drywall cannot produce cinematic surround sound. Buy a $150 soundbar.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-900 bg-slate-950 py-6 text-center text-xs text-slate-500">
-    <p>© 2026 JustTellMeWhatToBuy.com • Unbiased TV Recommendations • Powered by Rtings & Wirecutter Lab Data • As an Amazon & Best Buy Associate we earn from qualifying purchases.</p>
+  <footer class="border-t border-[rgba(255,255,255,0.06)] bg-[#08090a] py-6 text-center text-xs text-[#8a8f98]">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <a href="https://whattvshouldwebuy.com" class="font-medium text-[#f7f8f8] hover:text-[#7170ff] transition">WhatTVShouldWeBuy.com</a>
+        <span class="text-[rgba(255,255,255,0.2)]">•</span>
+        <span>Independent Lab Recommendation Engine</span>
+      </div>
+      <div class="mono text-[11px] text-[#8a8f98]">
+        Rtings & Wirecutter Reference Standards
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -315,6 +443,15 @@
 
     let currentStep = 0;
     const answers = {};
+
+    function goHome() {
+      currentStep = 0;
+      for (const k in answers) delete answers[k];
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("wizard-view").classList.add("hidden");
+      document.getElementById("intro-view").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function startWizard() {
       document.getElementById("intro-view").classList.add("hidden");
