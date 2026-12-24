@@ -233,18 +233,48 @@
       </div>
 
       <!-- Accessory Add-ons Card (Mount / Soundbar) -->
-      <div id="accessory-card" class="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
-        <h4 class="text-sm font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-          <i class="fa-solid fa-wrench text-sky-400"></i> Recommended Setup Accessories
-        </h4>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div id="mount-recommendation" class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-1">
-            <span class="font-bold text-sky-300 block">🖼️ Recommended Wall Mount</span>
-            <p id="mount-text" class="text-slate-400"></p>
+      <div id="accessory-card" class="linear-card-elevated p-6 space-y-4 text-left">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
+            <i class="fa-solid fa-wrench text-xs"></i> Essential Accessories
+          </span>
+          <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">1-Click Links</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div id="mount-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
+                <i class="fa-solid fa-border-all text-[#7170ff] text-xs"></i> Wall Mount / Stand
+              </span>
+              <p id="mount-text" class="text-[#8a8f98] text-[11px] leading-relaxed"></p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <a id="btn-mount-amazon" href="#" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
+              </a>
+              <a id="btn-mount-bestbuy" href="#" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-tag"></i> Best Buy
+              </a>
+            </div>
           </div>
-          <div id="audio-recommendation" class="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-1">
-            <span class="font-bold text-sky-300 block">🔊 Recommended Audio Upgrade</span>
-            <p id="audio-text" class="text-slate-400"></p>
+
+          <div id="audio-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high text-[#7170ff] text-xs"></i> 🔊 YOLO Flagship Audio Setup
+              </span>
+              <p id="audio-text" class="text-[#8a8f98] text-[11px] leading-relaxed">
+                <strong>Sonos Arc Ultra ($999) + Sonos Sub 4 ($799):</strong> The uncompromised 9.1.4-channel Sound Motion setup. Delivers cinema-grade Dolby Atmos spatial audio with chest-thumping bass over HDMI eARC.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <a id="btn-audio-amazon" href="https://www.amazon.com/dp/B0DFK28LBB?tag=whattvshouldw-20" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
+              </a>
+              <a id="btn-audio-bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-tag"></i> Best Buy
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -757,15 +787,23 @@
 
       // Accessory recommendations
       if (mount === "wall") {
-        document.getElementById("mount-text").textContent = `Sanus Advanced Full-Motion Premium Mount (42"-90") — 15° tilt & 45° swivel for perfect viewing angles from anywhere in the room.`;
+        document.getElementById("mount-text").textContent = `Sanus Advanced Full-Motion Premium Mount (42"-90") — 15° tilt & 45° swivel for perfect viewing angles from anywhere.`;
+        document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Sanus+Advanced+Full+Motion+TV+Wall+Mount&tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sanus+Advanced+Full+Motion+TV+Wall+Mount`;
       } else {
-        document.getElementById("mount-text").textContent = `Echogear Heavy Duty TV Feet / Stand — Adjustable height stand if your TV console is narrower than the TV legs.`;
+        document.getElementById("mount-text").textContent = `Echogear Universal Heavy Duty TV Swivel Stand — Height adjustable stand if console is narrower than legs.`;
+        document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Echogear+Universal+TV+Stand&tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Echogear+Universal+TV+Stand`;
       }
 
       if (sound === "builtin") {
-        document.getElementById("audio-text").textContent = `Vizio V-Series 2.1 Soundbar ($149) — Built-in TV speakers lack bass. This budget soundbar adds clear dialogue and a wireless subwoofer.`;
+        document.getElementById("audio-text").innerHTML = `<strong>Sonos Beam Gen 2 ($499):</strong> Compact Dolby Atmos soundbar. Plugs straight into HDMI eARC for crisp dialogue without taking up your whole mantle.`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B09G45Z9TC?tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Beam+Gen+2`;
       } else {
-        document.getElementById("audio-text").textContent = `Sonos Beam Gen 2 ($499) — Dolby Atmos compact soundbar that plugs directly into your TV's HDMI eARC port.`;
+        document.getElementById("audio-text").innerHTML = `<strong>Sonos Arc Ultra ($999) + Sub 4 ($799):</strong> The ultimate YOLO flagship setup. 9.1.4 Sound Motion architecture delivering cinema-grade Dolby Atmos and room-shaking bass.`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B0DFK28LBB?tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra`;
       }
 
       // Dynamic Affiliate Tag Configuration
