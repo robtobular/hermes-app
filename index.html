@@ -137,6 +137,44 @@
           <i class="fa-solid fa-arrow-right text-[10px] text-[#7170ff]"></i>
         </a>
       </div>
+
+      <!-- Cover Page Email Collector: The 3-Times-A-Year Discount Deep-Dive -->
+      <div class="linear-card-elevated p-6 text-left space-y-3 mt-8">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
+            <i class="fa-solid fa-envelope"></i> The 3-Times-A-Year Discount Deep-Dive
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-medium mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 3 Drops / Year
+          </span>
+        </div>
+        <div>
+          <h4 class="text-base font-semibold text-[#f7f8f8]">Don't buy until the prices drop.</h4>
+          <p class="text-xs text-[#8a8f98] leading-relaxed mt-1">
+            We don't send weekly newsletters or marketing spam. We email you our comprehensive <strong>Discount Deep-Dive only 3 times a year</strong> when televisions hit their lowest historical prices:
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-[#8a8f98] pt-1">
+          <div class="linear-card p-2.5">
+            <strong class="text-[#f7f8f8] block font-medium">1. Black Friday (Nov)</strong>
+            <span>Peak holiday doorbusters & bundles.</span>
+          </div>
+          <div class="linear-card p-2.5">
+            <strong class="text-[#f7f8f8] block font-medium">2. Super Bowl (Late Jan / Feb)</strong>
+            <span>Big screen clearance before kickoff.</span>
+          </div>
+          <div class="linear-card p-2.5">
+            <strong class="text-[#f7f8f8] block font-medium">3. March Rollover</strong>
+            <span>New models drop; outgoing flagships hit floor prices.</span>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Subscribed to the Discount Deep-Dive! You will only hear from us 3 times a year when real prices drop.'); this.reset();" class="flex flex-col sm:flex-row gap-2 pt-2">
+          <input type="email" required placeholder="Enter your email" class="px-3.5 py-2.5 rounded-md bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] text-xs text-[#f7f8f8] placeholder-[#8a8f98] focus:outline-none focus:border-[#7170ff] flex-1">
+          <button type="submit" class="px-4 py-2.5 rounded-md bg-[#5e6ad2] hover:bg-[#7170ff] text-white font-medium text-xs transition shrink-0">
+            Send Me The Discount Deep-Dive
+          </button>
+        </form>
+      </div>
     </div>
 
     <!-- Wizard Form (Steps 1-8) -->
@@ -811,26 +849,13 @@
       document.getElementById("alt-price").textContent = runnerUp.price;
       document.getElementById("alt-reason").textContent = runnerUp.reason;
 
-      // Accessory recommendations
-      if (mount === "wall") {
-        document.getElementById("mount-text").textContent = `Sanus Advanced Full-Motion Premium Mount (42"-90") — 15° tilt & 45° swivel for perfect viewing angles from anywhere.`;
-        document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Sanus+Advanced+Full+Motion+TV+Wall+Mount&tag=${AMAZON_AFFILIATE_TAG}`;
-        document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sanus+Advanced+Full+Motion+TV+Wall+Mount`;
-      } else {
-        document.getElementById("mount-text").textContent = `Echogear Universal Heavy Duty TV Swivel Stand — Height adjustable stand if console is narrower than legs.`;
-        document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Echogear+Universal+TV+Stand&tag=${AMAZON_AFFILIATE_TAG}`;
-        document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Echogear+Universal+TV+Stand`;
-      }
-
-      if (sound === "builtin") {
-        document.getElementById("audio-text").innerHTML = `<strong>Sonos Beam Gen 2 ($499):</strong> Compact Dolby Atmos soundbar. Plugs straight into HDMI eARC for crisp dialogue without taking up your whole mantle.`;
-        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B09G45Z9TC?tag=${AMAZON_AFFILIATE_TAG}`;
-        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Beam+Gen+2`;
-      } else {
-        document.getElementById("audio-text").innerHTML = `<strong>Sonos Arc Ultra ($999) + Sub 4 ($799):</strong> The ultimate YOLO flagship setup. 9.1.4 Sound Motion architecture delivering cinema-grade Dolby Atmos and room-shaking bass.`;
-        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B0DFK28LBB?tag=${AMAZON_AFFILIATE_TAG}`;
-        document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra`;
-      }
+      // Accessory recommendations (Fixed unified static descriptions with live Amazon tag)
+      document.getElementById("btn-mount-amazon").href = `https://www.amazon.com/s?k=Mounting+Dream+TV+Wall+Mount&tag=${AMAZON_AFFILIATE_TAG}`;
+      document.getElementById("btn-mount-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sanus+TV+Wall+Mount`;
+      document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B0DFK28LBB?tag=${AMAZON_AFFILIATE_TAG}`;
+      document.getElementById("btn-audio-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra`;
+      document.getElementById("btn-cable-amazon").href = `https://www.amazon.com/s?k=certified+ultra+high+speed+hdmi+cable+48gbps&tag=${AMAZON_AFFILIATE_TAG}`;
+      document.getElementById("btn-cable-bestbuy").href = `https://www.bestbuy.com/site/searchpage.jsp?st=HDMI+2.1+cable+48gbps`;
 
       // Dynamic Affiliate Tag Configuration
       // Replace with your exact Amazon Associates tracking ID (default: whattvshouldw-20)
