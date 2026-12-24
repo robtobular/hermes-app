@@ -232,7 +232,7 @@
         </div>
       </div>
 
-      <!-- Accessory Add-ons Card (Mount / Soundbar) -->
+      <!-- Accessory Add-ons Card (Mount / Soundbar / HDMI Cables) -->
       <div id="accessory-card" class="linear-card-elevated p-6 space-y-4 text-left">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
@@ -240,38 +240,62 @@
           </span>
           <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">1-Click Links</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <!-- Wall Mount -->
           <div id="mount-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
             <div class="space-y-1.5">
               <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
-                <i class="fa-solid fa-border-all text-[#7170ff] text-xs"></i> Wall Mount / Stand
+                <i class="fa-solid fa-border-all text-[#7170ff] text-xs"></i> Wall Mount
               </span>
-              <p id="mount-text" class="text-[#8a8f98] text-[11px] leading-relaxed"></p>
+              <p class="text-[#8a8f98] text-[11px] leading-relaxed">
+                Look, full-motion swivel sounds great until you realize you swivel it once on installation day and never touch it again for 4 years. Get a rock-solid heavy-duty tilt mount and save your money.
+              </p>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <a id="btn-mount-amazon" href="#" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
-                <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
+              <a id="btn-mount-amazon" href="https://www.amazon.com/s?k=Mounting+Dream+TV+Wall+Mount&tag=whattvshouldw-20" target="_blank" class="px-2.5 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-amazon text-amber-400"></i> Amazon ($35)
               </a>
-              <a id="btn-mount-bestbuy" href="#" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <a id="btn-mount-bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Sanus+TV+Wall+Mount" target="_blank" class="px-2.5 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-tag"></i> Best Buy
               </a>
             </div>
           </div>
 
+          <!-- Soundbar -->
           <div id="audio-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
             <div class="space-y-1.5">
               <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
-                <i class="fa-solid fa-volume-high text-[#7170ff] text-xs"></i> 🔊 YOLO Flagship Audio Setup
+                <i class="fa-solid fa-volume-high text-[#7170ff] text-xs"></i> The Best Soundbar
               </span>
-              <p id="audio-text" class="text-[#8a8f98] text-[11px] leading-relaxed">
-                <strong>Sonos Arc Ultra ($999) + Sonos Sub 4 ($799):</strong> The uncompromised 9.1.4-channel Sound Motion setup. Delivers cinema-grade Dolby Atmos spatial audio with chest-thumping bass over HDMI eARC.
+              <p class="text-[#8a8f98] text-[11px] leading-relaxed">
+                Don't cheap out on audio now after dropping big money on a screen. Built-in TV speakers are tiny laptop drivers. Just get the <strong>Sonos Arc Ultra ($999)</strong> + <strong>Sub 4 ($799)</strong> and be set for the next decade.
               </p>
             </div>
             <div class="flex items-center gap-2 pt-1">
-              <a id="btn-audio-amazon" href="https://www.amazon.com/dp/B0DFK28LBB?tag=whattvshouldw-20" target="_blank" class="px-3 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <a id="btn-audio-amazon" href="https://www.amazon.com/dp/B0DFK28LBB?tag=whattvshouldw-20" target="_blank" class="px-2.5 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-amazon text-amber-400"></i> Amazon
               </a>
-              <a id="btn-audio-bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra" target="_blank" class="px-3 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+              <a id="btn-audio-bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=Sonos+Arc+Ultra" target="_blank" class="px-2.5 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-tag"></i> Best Buy
+              </a>
+            </div>
+          </div>
+
+          <!-- Cheap HDMI 2.1 Cables -->
+          <div id="cable-recommendation" class="linear-card p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="font-semibold text-[#f7f8f8] text-sm block flex items-center gap-1.5">
+                <i class="fa-solid fa-plug text-[#7170ff] text-xs"></i> Cheap HDMI 2.1 Cables
+              </span>
+              <p class="text-[#8a8f98] text-[11px] leading-relaxed">
+                Do NOT spend $70 on "diamond-plated audio cables" at checkout. Digital 1s and 0s either arrive or they don't. A certified $10 48Gbps cable gives you the exact same 4K 120Hz/144Hz HDR signal as the $100 scam.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <a id="btn-cable-amazon" href="https://www.amazon.com/s?k=certified+ultra+high+speed+hdmi+cable+48gbps&tag=whattvshouldw-20" target="_blank" class="px-2.5 py-1.5 rounded-md bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] text-[#d0d6e0] hover:text-white border border-[rgba(255,255,255,0.08)] transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
+                <i class="fa-brands fa-amazon text-amber-400"></i> Amazon ($10)
+              </a>
+              <a id="btn-cable-bestbuy" href="https://www.bestbuy.com/site/searchpage.jsp?st=HDMI+2.1+cable+48gbps" target="_blank" class="px-2.5 py-1.5 rounded-md bg-yellow-400/10 hover:bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 transition text-[11px] font-medium mono inline-flex items-center gap-1.5">
                 <i class="fa-solid fa-tag"></i> Best Buy
               </a>
             </div>
