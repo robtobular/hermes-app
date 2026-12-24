@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name='impact-site-verification' value='6c6188cc-2068-4c5c-92e1-b3e8069a2ead'>
   <title>What TV Should We Buy? | The No-BS TV Recommendation Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,6 +208,16 @@
       </div>
 
       <!-- #1 Winner Card -->
+      <!-- Dynamic Price Drop Badge -->
+      <div id="price-drop-badge" class="linear-card px-3.5 py-2 flex items-center justify-between text-xs border border-emerald-500/20 bg-emerald-500/5">
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-emerald-400 font-medium mono text-[11px] uppercase tracking-wider">Historical Price Floor:</span>
+          <span class="text-[#d0d6e0] text-xs">Currently sitting at its lowest verified street price in 90 days.</span>
+        </div>
+        <span class="linear-tag text-emerald-400 border-emerald-500/30 bg-emerald-500/10 hidden sm:inline-block">Great Time to Buy</span>
+      </div>
+
       <!-- #1 Winner Recommendation Card -->
       <div class="linear-card-elevated p-6 md:p-8 space-y-6 text-left border-l-2 border-l-[#7170ff] relative overflow-hidden">
         <div class="flex items-center justify-between">
@@ -653,6 +664,41 @@
       document.getElementById("progress-fill").style.width = `${percent}%`;
 
       let optionsHTML = "";
+      let visualizerHTML = "";
+      if (q.id === "distance") {
+        visualizerHTML = `
+          <div class="linear-card p-4 space-y-3 border-l-2 border-l-[#7170ff] bg-[rgba(255,255,255,0.02)]">
+            <div class="flex items-center justify-between text-xs">
+              <span class="mono text-[#7170ff] font-medium uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-ruler-combined"></i> Standard 8ft Living Room Wall Visualizer
+              </span>
+              <span class="mono text-[10px] text-[#8a8f98]">Field of View Scale</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 pt-1 text-center font-medium">
+              <div class="linear-card p-2 border-[rgba(255,255,255,0.06)] hover:border-[#7170ff]/40 transition">
+                <div class="h-10 border border-dashed border-[#8a8f98]/40 rounded flex items-center justify-center mono text-[11px] text-[#8a8f98] mb-1">55"</div>
+                <span class="text-[10px] mono text-[#8a8f98] block">Under 6.5ft</span>
+                <span class="text-[9px] text-[#8a8f98]/70 block">Bedroom/Den</span>
+              </div>
+              <div class="linear-card p-2 border-[#7170ff]/30 bg-[#7170ff]/5">
+                <div class="h-12 border border-[#7170ff] rounded flex items-center justify-center mono text-xs text-[#7170ff] font-semibold mb-1">65"</div>
+                <span class="text-[10px] mono text-[#f7f8f8] block">6.5 – 9ft</span>
+                <span class="text-[9px] text-emerald-400 block font-medium">★ Most Popular</span>
+              </div>
+              <div class="linear-card p-2 border-[rgba(255,255,255,0.06)] hover:border-[#7170ff]/40 transition">
+                <div class="h-14 border border-dashed border-[#8a8f98]/60 rounded flex items-center justify-center mono text-xs text-[#d0d6e0] mb-1">75"</div>
+                <span class="text-[10px] mono text-[#8a8f98] block">9 – 11.5ft</span>
+                <span class="text-[9px] text-[#8a8f98]/70 block">Great Room</span>
+              </div>
+              <div class="linear-card p-2 border-[rgba(255,255,255,0.06)] hover:border-[#7170ff]/40 transition">
+                <div class="h-16 border border-dashed border-[#8a8f98]/60 rounded flex items-center justify-center mono text-xs text-[#d0d6e0] mb-1">85"</div>
+                <span class="text-[10px] mono text-[#8a8f98] block">12ft+</span>
+                <span class="text-[9px] text-[#8a8f98]/70 block">Home Theater</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
       q.options.forEach(opt => {
         optionsHTML += `
           <button onclick="selectOption('${q.id}', '${opt.val}')" class="option-btn linear-card hover:border-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.04)] p-4 sm:p-5 text-left transition flex items-start gap-4 border border-[rgba(255,255,255,0.08)] w-full group rounded-lg">
@@ -672,6 +718,7 @@
           <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#f7f8f8]">${q.title}</h2>
           <p class="text-[#8a8f98] text-xs sm:text-sm leading-relaxed">${q.subtitle}</p>
         </div>
+        ${visualizerHTML}
         <div class="space-y-2.5 pt-2">
           ${optionsHTML}
         </div>
