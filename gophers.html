@@ -331,26 +331,97 @@
       </div>
     </details>
 
-    <!-- Betting Odds Bar -->
-    <div class="gopher-card rounded-2xl p-4 md:p-5">
-      <div class="flex items-center gap-2 mb-3">
-        <i class="fa-solid fa-money-bill-trend-up text-emerald-400" aria-hidden="true"></i>
-        <h2 class="font-bold text-sm text-white">Consensus Betting Odds</h2>
-        <span class="text-[10px] text-slate-500 ml-auto" id="odds-updated">Not yet verified (2026-12-24)</span>
+        <!-- Betting Odds & Line Movement Section -->
+    <div class="gopher-card rounded-2xl p-4 md:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-money-bill-trend-up text-emerald-400 text-lg" aria-hidden="true"></i>
+          <h2 class="font-bold text-base text-white">Consensus Betting Odds & Line Movement</h2>
+        </div>
+        <span class="text-[11px] text-slate-400 flex items-center gap-1.5" id="odds-updated">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Saturday Gameday • Dec 26, 2026 (Live DraftKings / ESPN)
+        </span>
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-          <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Spread</p>
-          <p class="text-base sm:text-lg font-black text-[#FFCC33] break-words" id="odds-spread">TBD</p>
+
+      <!-- Live Gameday Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Spread (Live)</p>
+          <p class="text-lg md:text-xl font-black text-[#FFCC33] break-words" id="odds-spread">MINN +3.5 (-110)</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">UCF -3.5 (-110)</p>
+          <div class="mt-2">
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+              <i class="fa-solid fa-equals text-[9px]"></i> Flat at 3.5 (Juice to -110/-110)
+            </span>
+          </div>
         </div>
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-          <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Over / Under</p>
-          <p class="text-base sm:text-lg font-black text-[#FFCC33] break-words" id="odds-total">TBD</p>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Over / Under (Live)</p>
+          <p class="text-lg md:text-xl font-black text-[#FFCC33] break-words" id="odds-total">41.5</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">o -112 / u -108</p>
+          <div class="mt-2">
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+              <i class="fa-solid fa-equals text-[9px]"></i> Flat at 41.5 (Slight Over vig)
+            </span>
+          </div>
         </div>
-        <div class="col-span-2 sm:col-span-1 bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-          <p class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Moneyline</p>
-          <p class="text-sm font-black text-[#FFCC33] break-words leading-snug" id="odds-moneyline">TBD</p>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 flex flex-col justify-between">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Moneyline (Live)</p>
+          <p class="text-base md:text-lg font-black text-[#FFCC33] break-words leading-snug" id="odds-moneyline">MINN +150 / UCF -180</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Implied: 40.0% MIN / 64.3% UCF</p>
+          <div class="mt-2">
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+              <i class="fa-solid fa-arrow-trend-up text-[9px]"></i> UCF lengthened -162 → -180
+            </span>
+          </div>
         </div>
+      </div>
+
+      <!-- Line Movement Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/50">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-900 text-slate-300 font-semibold uppercase text-[10px] tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="py-2.5 px-3 md:px-4">Market</th>
+              <th class="py-2.5 px-3 md:px-4">Thursday Open (Dec 24)</th>
+              <th class="py-2.5 px-3 md:px-4">Saturday Gameday (Live)</th>
+              <th class="py-2.5 px-3 md:px-4">Line Movement / Shift</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/60 font-medium">
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="py-2.5 px-3 md:px-4 text-white font-bold">Spread</td>
+              <td class="py-2.5 px-3 md:px-4 text-slate-300">MINN +3.5 (-118) / UCF -3.5 (-102)</td>
+              <td class="py-2.5 px-3 md:px-4 text-[#FFCC33] font-bold">MINN +3.5 (-110) / UCF -3.5 (-110)</td>
+              <td class="py-2.5 px-3 md:px-4 text-emerald-400 font-semibold"><i class="fa-solid fa-arrows-left-right mr-1 text-[10px]"></i>Flat at 3.5 pts <span class="text-slate-400 font-normal">(+8 juice discount to MINN; sits across key #3)</span></td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="py-2.5 px-3 md:px-4 text-white font-bold">Total (O/U)</td>
+              <td class="py-2.5 px-3 md:px-4 text-slate-300">41.5 (-112)</td>
+              <td class="py-2.5 px-3 md:px-4 text-[#FFCC33] font-bold">41.5 (o -112 / u -108)</td>
+              <td class="py-2.5 px-3 md:px-4 text-slate-300 font-semibold"><i class="fa-solid fa-arrows-left-right mr-1 text-[10px]"></i>Flat at 41.5 pts <span class="text-slate-400 font-normal">(modest vig shading to Over)</span></td>
+            </tr>
+            <tr class="hover:bg-slate-900/40 transition">
+              <td class="py-2.5 px-3 md:px-4 text-white font-bold">Moneyline</td>
+              <td class="py-2.5 px-3 md:px-4 text-slate-300">MINN +136 / UCF -162</td>
+              <td class="py-2.5 px-3 md:px-4 text-[#FFCC33] font-bold">MINN +150 / UCF -180</td>
+              <td class="py-2.5 px-3 md:px-4 text-amber-400 font-semibold"><i class="fa-solid fa-arrow-trend-up mr-1 text-[10px]"></i>UCF lengthened -162 → -180 <span class="text-slate-400 font-normal">(MINN stretched +136 → +150)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tactical Betting Insights -->
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 text-slate-300">
+        <p class="font-bold text-white flex items-center gap-1.5 text-xs uppercase tracking-wide">
+          <i class="fa-solid fa-chart-line text-amber-400"></i> Market Takeaways & Betting Dynamics • Cactus Bowl
+        </p>
+        <ul class="list-disc list-inside space-y-1 text-slate-300 pt-1 leading-relaxed">
+          <li><strong class="text-white">Spread Firm Across the Key Hook at +3.5:</strong> After brief movement toward Minnesota to test 3.0 earlier, the line has locked firmly at UCF -3.5 / MINN +3.5. Books have rebalanced vig from an asymmetric open (-118 on Minnesota) to a flat -110/-110, giving Gopher bettors an 8-cent discount while protecting against the key field-goal margin.</li>
+          <li><strong class="text-white">Late Straight-Up Outright Money on UCF:</strong> The most significant movement since Thursday is on the moneyline, where UCF lengthened from -162 to -180 (implied win probability rising from 61.8% to 64.3%), while Minnesota stretched to +150 (down to 40.0%). Bettors are willing to lay the outright price on the Knights rather than lay the 3.5 points.</li>
+          <li><strong class="text-white">Game Total Anchored at 41.5:</strong> The total has shown zero point movement all week, holding firm at 41.5 with slight vig shading to the Over (-112). Markets project a clash of tempos: P.J. Fleck's methodical, clock-draining ground game behind Darius Taylor countering UCF's fast-paced Big 12 attack in the desert dome/stadium environment.</li>
+        </ul>
       </div>
     </div>
 
