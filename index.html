@@ -283,11 +283,11 @@
 
       <!-- Accessory Add-ons Card (Mount / Soundbar / HDMI Cables) -->
       <div id="accessory-card" class="linear-card-elevated p-6 space-y-4 text-left">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#7170ff] mono">
             <i class="fa-solid fa-wrench text-xs"></i> Essential Accessories
           </span>
-          <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">1-Click Links</span>
+          <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10 self-start sm:self-auto">1-Click Links</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <!-- Wall Mount -->
@@ -376,11 +376,11 @@
 
         <!-- Big Headliner Battle: OLED vs. QLED vs. Mini-LED -->
         <div class="linear-card p-4 space-y-2 border-l-2 border-l-[#7170ff] bg-[rgba(255,255,255,0.025)]">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span class="font-semibold text-[#f7f8f8] text-sm flex items-center gap-2">
               <i class="fa-solid fa-bolt text-[#7170ff]"></i> The Great Battle: OLED vs. QLED vs. Mini-LED
             </span>
-            <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10">The 10-Second Rule</span>
+            <span class="linear-tag text-emerald-400 border-emerald-500/20 bg-emerald-500/10 self-start sm:self-auto">The 10-Second Rule</span>
           </div>
           <p class="text-[12px] text-[#d0d6e0] leading-relaxed">
             <strong>OLED</strong> is millions of self-lighting pixels that turn completely pitch-black for jaw-dropping movie contrast. The king of dark rooms.<br>
@@ -747,7 +747,7 @@
             badge: "Best Value Art TV (The Frame Killer)",
             title: `TCL NXTFRAME 4K QLED (${size}")`,
             searchTerm: `TCL NXTFRAME ${size} inch TV`,
-            asin: size === "65" ? "B0D93355T1" : null,
+            asin: size === "65" ? "B0HCZRLC8T" : null,
             price: `$$`,
             reason: `TCL's brilliant answer to Samsung's Frame. It includes the magnetic 'Dawn Birch' wood frame and ultra-thin flush wall mount right in the box (Samsung sells its frames separately). Features an anti-reflective matte display, 144Hz VRR refresh rate, and Google TV Art Mode.`,
             bullets: ["Magnetic Wood Frame Included in Box", "Ultra-Slim Flush Wall Mount Included", "Matte Anti-Reflective Canvas Finish", "144Hz VRR Gaming & Google TV"],
@@ -757,7 +757,7 @@
           runnerUp = {
             title: `Samsung The Frame (${size}")`,
             searchTerm: `Samsung The Frame ${size} inch TV`,
-            asin: size === "65" ? "B0CY4NBL89" : null,
+            asin: size === "65" ? "B0CV9K9BR7" : null,
             price: `$$$`,
             reason: `The original benchmark with One Connect Box and access to 2,500+ licensed museum art pieces.`
           };
@@ -766,7 +766,7 @@
             badge: "The Benchmark Art TV (2026 Wirecutter Top Pick)",
             title: `Samsung The Frame Pro (${size}")`,
             searchTerm: `Samsung The Frame ${size} inch TV`,
-            asin: size === "65" ? "B0CY4NBL89" : null,
+            asin: size === "65" ? "B0CV9K9BR7" : null,
             price: `$$$`,
             reason: `The undisputed king of living room aesthetics. Its Pantone-validated matte canvas finish completely eliminates glass glare, making art look genuinely painted. Uses a single hairline translucent cable down to the One Connect Box so zero wires show on your wall.`,
             bullets: ["Pantone-Validated Matte Canvas Display", "One Connect Box (Single Invisible Cable)", "Slim-Fit Flush Wall Mount Included", "Motion Sensor Auto Art Display"],
@@ -776,7 +776,7 @@
           runnerUp = {
             title: `TCL NXTFRAME QLED (${size}")`,
             searchTerm: `TCL NXTFRAME ${size} inch TV`,
-            asin: size === "65" ? "B0D93355T1" : null,
+            asin: size === "65" ? "B0HCZRLC8T" : null,
             price: `$$`,
             reason: `Top alternative that includes the magnetic wood frame and flush bracket in the box for noticeably less.`
           };
@@ -838,7 +838,7 @@
             runnerUp = {
               title: `LG C6 OLED (${size}")`,
               searchTerm: `LG C6 ${size} inch OLED TV`,
-              asin: size === "65" ? "B0CV2K1Y1W" : null,
+              asin: size === "65" ? "B0CVS18PH9" : null,
               price: `$$$`,
               reason: `The #1 gaming alternative with 4x full HDMI 2.1 ports and lower input lag.`
             };
@@ -848,7 +848,7 @@
               badge: usage === "gaming" ? "The #1 Gaming & Movie OLED (Rtings Top Rated)" : "The Benchmark OLED (2026 Rtings Top Rated)",
               title: `LG C6 OLED (${size}")`,
               searchTerm: `LG C6 ${size} inch OLED TV`,
-              asin: size === "65" ? "B0CV2K1Y1W" : null,
+              asin: size === "65" ? "B0CVS18PH9" : null,
               price: `$$$`,
               reason: `For movies, gaming, and dark/moderately lit rooms, the LG C6 is the undisputed champion. Features LG's Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports (crucial if you have both PS5 & Xbox).` + (angle === "wide" ? ` Flawless 180° viewing angles for wide sectional seating.` : ``),
               bullets: ["Self-Lit OLED Infinite Contrast", "4x HDMI 2.1 Ports (Up to 165Hz VRR)", "Alpha 10 AI Motion & Upscaling", "Dolby Vision & DTS:X Passthrough"],
@@ -869,7 +869,7 @@
             badge: "Best Sweet-Spot Value (TCL Flagship)",
             title: `TCL QM7L Mini-LED (${size}")`,
             searchTerm: `TCL QM7L ${size} inch TV`,
-            asin: size === "65" ? "B0CZSHTFCR" : null,
+            asin: size === "65" ? "B0GPT7DGDR" : null,
             price: `$$`,
             reason: `TCL's QM7L gives you blazing 2,000-nit Mini-LED brightness, high zone counts, and clean Google TV OS for hundreds less than Korean brands.` + (usage === "gaming" ? ` Features 144Hz VRR and Game Accelerator.` : ``),
             bullets: ["High-Zone Mini-LED Local Dimming", "144Hz Native Refresh Rate", "IMAX Enhanced & Dolby Vision IQ", "Built-in Onkyo Subwoofer"],
@@ -898,7 +898,7 @@
           runnerUp = {
             title: `TCL QM7L Mini-LED (${size}")`,
             searchTerm: `TCL QM7L ${size} inch TV`,
-            asin: size === "65" ? "B0CZSHTFCR" : null,
+            asin: size === "65" ? "B0GPT7DGDR" : null,
             price: `$$`,
             reason: `Brilliant Mini-LED brightness and clean Google TV OS rivaling the Hisense.`
           };
@@ -956,7 +956,7 @@
       } else if (budget === "sweetspot") {
         document.getElementById("audio-title").textContent = "The Sweet-Spot Soundbar";
         document.getElementById("audio-text").innerHTML = `Compact Dolby Atmos that punches way above its size. Plugs straight into your TV's HDMI eARC port for crystal-clear dialogue and punchy bass: <strong>Sonos Beam Gen 2</strong>.`;
-        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B09G45Z9TC?tag=${AMAZON_AFFILIATE_TAG}`;
+        document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/dp/B09GPYL7BJ?tag=${AMAZON_AFFILIATE_TAG}`;
         document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon`;
       } else {
         document.getElementById("audio-title").textContent = "The Budget Soundbar Hero";
