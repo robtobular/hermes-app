@@ -73,7 +73,7 @@
         </div>
         <div>
           <span class="font-medium text-sm tracking-tight text-[#f7f8f8]">WhatTVShouldWeBuy<span class="text-[#7170ff]">.com</span></span>
-          <span class="block text-[10px] text-[#8a8f98] mono">Zero Fluff • Rtings & Wirecutter Spec</span>
+          <span class="block text-[10px] text-[#8a8f98] mono">Zero Fluff • Plain-English Picks</span>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -103,7 +103,7 @@
         If trying to decode OLED vs. QLED vs. Mini-LED makes your head want to explode, you're in the right place.
       </p>
       <p class="text-xs md:text-sm text-[#8a8f98] leading-relaxed max-w-lg mx-auto">
-        Answer 8 quick questions about your room lighting, seating, and budget. We translate hundreds of lab tests from Rtings & Wirecutter into one definitive recommendation.
+        Answer 8 quick questions about your room lighting, seating, and budget. We turn your answers into one clear recommendation.
       </p>
 
       <div class="pt-2 flex items-center justify-center gap-3">
@@ -206,7 +206,7 @@
           <i class="fa-solid fa-check"></i>
         </div>
         <h2 class="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#f7f8f8]">Your Tailored TV Match</h2>
-        <p class="text-[#8a8f98] text-xs sm:text-sm">Based on Rtings & Wirecutter lab benchmarks for your specific room</p>
+        <p class="text-[#8a8f98] text-xs sm:text-sm">Based on your answers about your room</p>
       </div>
 
       <!-- #1 Winner Card -->
@@ -215,7 +215,7 @@
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span class="text-emerald-400 font-medium mono text-[11px] uppercase tracking-wider">Historical Price Floor:</span>
-          <span class="text-[#d0d6e0] text-xs">Currently sitting at its lowest verified street price in 90 days.</span>
+          <span class="text-[#d0d6e0] text-xs">Check the current price on Amazon.</span>
         </div>
         <span class="linear-tag text-emerald-400 border-emerald-500/30 bg-emerald-500/10 hidden sm:inline-block">Great Time to Buy</span>
       </div>
@@ -510,7 +510,7 @@
         <span>Independent Lab Recommendation Engine</span>
       </div>
       <div class="mono text-[11px] text-[#8a8f98]">
-        Rtings & Wirecutter Reference Standards
+        Independent TV Buying Guide
       </div>
     </div>
     <p class="mt-3"><a href="/super-bowl-tv-guide.html">Super Bowl TV guide</a> · <a href="/oled-vs-miniled.html">OLED vs. Mini-LED</a> · <a href="/site-privacy.html">Privacy</a></p>
@@ -593,7 +593,7 @@
       {
         id: "budget",
         title: "What is your target budget range?",
-        subtitle: "We find the highest-ranked Rtings / Wirecutter panel in this price bracket.",
+        subtitle: "We pick a strong option in this price range.",
         options: [
           { val: "budget", icon: "fa-dollar-sign", title: "Budget Hero ($350 – $600)", desc: "Best bang for the buck; solid 4K HDR." },
           { val: "sweetspot", icon: "fa-coins", title: "The Sweet Spot ($700 – $1,100)", desc: "Mini-LED, 120Hz gaming, great contrast." },
@@ -609,7 +609,7 @@
           { val: "sony", icon: "fa-film", title: "Sony Preferred", desc: "Best XR image processing, natural cinematic skin tones, Google TV." },
           { val: "samsung_lg", icon: "fa-tv", title: "Samsung or LG Preferred", desc: "Industry leaders in OLED panels, vibrant colors, and 144Hz/165Hz gaming." },
           { val: "value", icon: "fa-tags", title: "Hisense / TCL / Best Bang for Buck", desc: "Maximum screen size and brightness per dollar spent." },
-          { val: "nocare", icon: "fa-check-double", title: "Zero Brand Loyalty — Just Pick The Best", desc: "We pick the undisputed lab-tested #1 TV based strictly on your room." }
+          { val: "nocare", icon: "fa-check-double", title: "Zero Brand Loyalty — Just Pick The Best", desc: "We pick based on your room." }
         ]
       }
     ];
@@ -759,16 +759,16 @@
             searchTerm: `Samsung The Frame ${size} inch TV`,
             asin: size === "65" ? "B0CV9K9BR7" : null,
             price: `$$$`,
-            reason: `The original benchmark with One Connect Box and access to 2,500+ licensed museum art pieces.`
+            reason: `The original art TV with One Connect Box and access to 2,500+ licensed museum art pieces.`
           };
         } else {
           winner = {
-            badge: "The Benchmark Art TV (2026 Wirecutter Top Pick)",
+            badge: "Our Art TV Pick",
             title: `Samsung The Frame Pro (${size}")`,
             searchTerm: `Samsung The Frame Pro ${size} inch TV`,
             asin: size === "65" ? "B0GPY9FY4L" : null,
             price: `$$$`,
-            reason: `The undisputed king of living room aesthetics. Its Pantone-validated matte canvas finish completely eliminates glass glare, making art look genuinely painted. Uses a single hairline translucent cable down to the One Connect Box so zero wires show on your wall.`,
+            reason: `Built for living room looks. Its Pantone-validated matte canvas finish completely eliminates glass glare, making art look genuinely painted. Uses a single hairline translucent cable down to the One Connect Box so zero wires show on your wall.`,
             bullets: ["Pantone-Validated Matte Canvas Display", "One Connect Box (Single Invisible Cable)", "Slim-Fit Flush Wall Mount Included", "Motion Sensor Auto Art Display"],
             lastYearModel: `Samsung The Frame (LS03B / LS03D)`,
             lastYearVerdict: `YES. If you find last year's LS03D on clearance for noticeably less, buy it immediately. The matte anti-glare art panel is virtually identical.`
@@ -840,17 +840,17 @@
               searchTerm: `LG C6 ${size} inch OLED TV`,
               asin: size === "65" ? "B0GRK5D3RW" : null,
               price: `$$$`,
-              reason: `The #1 gaming alternative with 4x full HDMI 2.1 ports and lower input lag.`
+              reason: `A gaming alternative with 4x full HDMI 2.1 ports and lower input lag.`
             };
           } else {
             // Default LG C6
             winner = {
-              badge: usage === "gaming" ? "The #1 Gaming & Movie OLED (Rtings Top Rated)" : "The Benchmark OLED (2026 Rtings Top Rated)",
+              badge: usage === "gaming" ? "Our Gaming & Movie OLED Pick" : "Our OLED Pick",
               title: `LG C6 OLED (${size}")`,
               searchTerm: `LG C6 ${size} inch OLED TV`,
               asin: size === "65" ? "B0GRK5D3RW" : null,
               price: `$$$`,
-              reason: `For movies, gaming, and dark/moderately lit rooms, the LG C6 is the undisputed champion. Features LG's Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports (crucial if you have both PS5 & Xbox).` + (angle === "wide" ? ` Flawless 180° viewing angles for wide sectional seating.` : ``),
+              reason: `For movies, gaming, and dark/moderately lit rooms, the LG C6 is our pick. Features LG's Alpha 10 AI processor, native 165Hz gaming with 0.1ms response time, and 4x full-bandwidth HDMI 2.1 ports (crucial if you have both PS5 & Xbox).` + (angle === "wide" ? ` Flawless 180° viewing angles for wide sectional seating.` : ``),
               bullets: ["Self-Lit OLED Infinite Contrast", "4x HDMI 2.1 Ports (Up to 165Hz VRR)", "Alpha 10 AI Motion & Upscaling", "Dolby Vision & DTS:X Passthrough"],
               lastYearModel: `LG C5 / LG C4 OLED`,
               lastYearVerdict: `YES, 100%. If you can find an LG C4 or C5 on a good sale, snatch it up. The main difference on the new C6 is 165Hz (only relevant for extreme PC gaming vs 144Hz) and minor webOS speed boosts. For streaming movies, PS5, and sports, last year's C4/C5 looks 98% identical.`
@@ -881,7 +881,7 @@
             searchTerm: `Hisense U7SG ${size} inch TV`,
             asin: size === "65" ? "B0GR9BLPJ8" : null,
             price: `$$`,
-            reason: `The #1 rival from Hisense with slightly faster gaming menus.`
+            reason: `A rival from Hisense with slightly faster gaming menus.`
           };
         } else {
           winner = {
@@ -890,7 +890,7 @@
             searchTerm: `Hisense U7SG ${size} inch TV`,
             asin: size === "65" ? "B0GR9BLPJ8" : null,
             price: `$$`,
-            reason: `The uncontested value champion on Rtings and Wirecutter. Combines full-array Mini-LED local dimming with 144Hz gaming refresh rate and high-peak HDR brightness.`,
+            reason: `A strong value pick. Combines full-array Mini-LED local dimming with 144Hz gaming refresh rate and high-peak HDR brightness.`,
             bullets: ["Full-Array Mini-LED Local Dimming", "144Hz Gaming Refresh Rate", "Dolby Vision IQ & HDR10+", "Google TV Fast Interface"],
             lastYearModel: `Hisense U7N / TCL QM7`,
             lastYearVerdict: `YES. Last year's U7N or TCL QM7 is one of the best clearance buys in television history. The U7SG adds slightly more dimming zones, but if the U7N is sitting on a shelf at a deep discount, buy last year's model and keep the difference.`
@@ -960,7 +960,7 @@
         document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon`;
       } else {
         document.getElementById("audio-title").textContent = "The Budget Soundbar Hero";
-        document.getElementById("audio-text").innerHTML = `Wirecutter's #1 budget soundbar. Thin TV speakers fire backward against your drywall. The <strong>Vizio V-Series 2.1</strong> adds a dedicated wireless subwoofer and clear dialogue.`;
+        document.getElementById("audio-text").innerHTML = `A simple budget soundbar. Thin TV speakers fire backward against your drywall. The <strong>Vizio V-Series 2.1</strong> adds a dedicated wireless subwoofer and clear dialogue.`;
         document.getElementById("btn-audio-amazon").href = `https://www.amazon.com/s?k=Vizio+V-Series+2.1+Soundbar&tag=${AMAZON_AFFILIATE_TAG}`;
         document.getElementById("btn-audio-amazon").innerHTML = `<i class="fa-brands fa-amazon text-amber-400"></i> Amazon`;
       }
